@@ -3,92 +3,95 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spring Lab</title>
+<title>Wave Interference Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap">
 <style>
-:root{--bg:#0b0820;--card:#17123a;--line:#35296e;--ink:#f3f0ff;--muted:#aea6d9;--pink:#ff4fa3;--cyan:#35e6ff;--gold:#ffd23f;--lime:#8cff8a;
- --head:"Space Grotesk","Segoe UI",sans-serif;--text:Inter,"Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",Consolas,monospace}
+:root{--bg:#0e1a21;--card:#14242d;--card2:#0f1d25;--line:rgba(190,215,225,.2);--ink:#e9f1f4;--muted:#9db3bd;--amber:#f2b84b;--teal:#4fc3d4;--rose:#e58b8b;--green:#8fd19e;
+ --text:"DM Sans","Segoe UI",system-ui,sans-serif;--mono:"DM Mono",Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;color:var(--ink);font:15px/1.55 var(--text);background:radial-gradient(900px 500px at 10% 0,#3b1670 0,transparent 70%),radial-gradient(900px 600px at 100% 30%,#0b3f6b 0,transparent 70%),var(--bg);background-attachment:fixed}
-.page{max-width:1200px;margin:auto;padding:20px 16px 34px}
-h1{margin:0;display:inline-block;font:700 clamp(2.2rem,6vw,3.6rem)/1.1 var(--head);background:linear-gradient(90deg,var(--pink),var(--gold),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{margin:4px 0 16px;color:var(--muted)}
-header b{color:var(--gold)}
-.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
-.card{background:rgba(23,18,58,.82);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--text)}
+.page{max-width:1200px;margin:auto;padding:20px 16px 36px}
+h1{margin:0;font:700 clamp(1.9rem,5vw,2.8rem)/1.1 var(--text);letter-spacing:-.01em}
+h1 span{color:var(--amber)}
+header p{margin:6px 0 16px;color:var(--muted);max-width:820px}
+header b{color:var(--ink)}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
 canvas{display:block;width:100%}
-#stage{height:100%;min-height:640px;padding:0;touch-action:none;cursor:grab}
-#graph,#phase{height:200px}
+#stage{height:100%;min-height:600px;padding:0;touch-action:none;cursor:grab;background:#0e1a21}
+#stage.drag{cursor:grabbing}
+#probeGraph,#screenGraph{height:190px}
 .side{display:grid;gap:16px;align-content:start;min-width:0}
-label{display:flex;justify-content:space-between;margin-top:8px;font-weight:600}
-output{font:700 14px var(--mono);color:var(--cyan)}
-input{width:100%;accent-color:var(--pink)}
+label{display:flex;justify-content:space-between;margin-top:8px;font-weight:500}
+output{font:500 14px var(--mono);color:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--amber)}
 .buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-button{flex:1 1 auto;font:700 14px var(--head);padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#231b55;color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
-button:hover{transform:translateY(-2px);box-shadow:0 0 16px rgba(53,230,255,.45)}
-button[aria-pressed="true"]{background:linear-gradient(90deg,#6a3df0,#c53fb8);border-color:#d99bff}
-#pull{flex-basis:100%;font-size:17px;border:0;background:linear-gradient(90deg,var(--pink),#ff8a3d)}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-h2{margin:0 0 8px;font:700 1.1rem var(--head);color:var(--gold)}
-.values{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:0}
-.values dt{color:var(--muted)}.values dd{margin:0;text-align:right;font:700 14px var(--mono)}
-.bar{display:grid;grid-template-columns:70px 1fr;gap:8px;align-items:center;margin-top:7px;color:var(--muted);font-size:13px}
-.bar span{height:12px;border-radius:9px;background:#0d0a28;overflow:hidden}
-.bar i{display:block;height:100%;width:0;border-radius:9px}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
-.formula{font:700 1.35rem var(--mono);color:var(--cyan);margin:6px 0}
-.lessonbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px}
-.lessonbar .lb-title{font:700 13px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-right:4px}
-.tab{flex:0 1 auto;display:flex;align-items:center;gap:9px;padding:8px 16px 8px 8px}
-.tab .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0d0a28;border:1px solid var(--line);font:700 13px var(--mono);color:var(--gold)}
-.tab[aria-selected="true"]{background:linear-gradient(90deg,#3a1d7a,#22144f);border-color:var(--cyan);box-shadow:0 0 16px rgba(53,230,255,.25)}
-.tab[aria-selected="true"] .n{background:var(--cyan);color:#0b0820;border-color:var(--cyan)}
-.tab.done .n::after{content:"✓";font-size:12px}
-.tab.done .n span{display:none}
+button{flex:1 1 auto;font:500 14px var(--text);padding:8px 13px;border:1px solid var(--line);border-radius:7px;background:#1b3340;color:var(--ink);cursor:pointer}
+button:hover{background:#244253}
+button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#1a1405}
+button:focus-visible,input:focus-visible,#stage:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+h2{margin:0 0 8px;font:700 1.05rem var(--text);color:var(--amber)}
+.values{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:0}
+.values dt{color:var(--muted)}.values dd{margin:0;text-align:right;font:500 14px var(--mono)}
+.values .sep{grid-column:1/-1;border-top:1px dashed var(--line);margin:4px 0;height:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+.legend{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.lessonbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px}
+.lessonbar .lb-title{font:500 12px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-right:4px}
+.tab{flex:0 1 auto;display:flex;align-items:center;gap:9px;padding:7px 14px 7px 8px}
+.tab .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--card2);border:1px solid var(--line);font:500 12px var(--mono);color:var(--amber)}
+.tab[aria-selected="true"]{border-color:var(--amber);background:#223b49}
+.tab[aria-selected="true"] .n{background:var(--amber);color:#1a1405;border-color:var(--amber)}
+.tab.done .n::after{content:"✓";font-size:12px}.tab.done .n span{display:none}
+.tab[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+#lockmsg{font-size:13px;color:var(--rose);min-height:1.2em;margin:0 0 6px}
 .lesson{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .lesson[hidden]{display:none}
-.learn h3{margin:18px 0 6px;font:700 1rem var(--head);color:var(--cyan)}
+.learn h3{margin:18px 0 6px;font:700 .98rem var(--text);color:var(--teal)}
 .learn h3:first-of-type{margin-top:4px}
 .learn p{margin:6px 0}
-.learn .kicker{font:700 12px var(--mono);letter-spacing:.1em;color:var(--pink);text-transform:uppercase}
-.learn h2{font-size:1.45rem;margin:2px 0 6px}
+.learn .kicker{font:500 12px var(--mono);letter-spacing:.1em;color:var(--rose);text-transform:uppercase}
+.learn h2{font-size:1.4rem;margin:2px 0 6px;color:var(--ink)}
 .learn .lead{color:var(--muted);font-size:16px}
+.formula{font:500 1.25rem var(--mono);color:var(--teal);margin:6px 0}
 .steps{margin:6px 0;padding-left:20px}.steps li{margin:4px 0}
-.mono{font:700 14px var(--mono);color:var(--gold)}
-.example{background:#0f0b2c;border:1px dashed #5b4aa8;border-radius:14px;padding:10px 14px;margin:8px 0}
-.example b{color:var(--lime)}
+.mono{font:500 14px var(--mono);color:var(--amber)}
+.example{background:var(--card2);border-left:3px solid var(--green);border-radius:6px;padding:10px 14px;margin:8px 0}
+.example b{color:var(--green)}
 .assume{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;padding:0;list-style:none}
-.assume li{background:#231b55;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:13px;color:var(--muted)}
-.trybtn{flex:0 0 auto;font-size:13px;padding:7px 14px;margin:6px 6px 0 0;border-color:var(--cyan);color:var(--cyan);background:transparent}
+.assume li{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:13px;color:var(--muted)}
+.trybtn{flex:0 0 auto;font-size:13px;padding:6px 12px;margin:6px 6px 0 0;border-color:var(--teal);color:var(--teal);background:transparent}
+.trybtn:hover{background:rgba(79,195,212,.12)}
+.task{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:8px;background:var(--card2)}
+.task .tick{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font-size:13px;color:transparent}
+.task.ok{border-color:var(--green)}.task.ok .tick{border-color:var(--green);background:var(--green);color:#0b1a10}
+.task b{color:var(--amber)}
 .quiz{align-self:start;position:sticky;top:12px}
 .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.qprog{font:700 12px var(--mono);color:var(--muted)}
-.qdots{display:flex;gap:6px;margin:8px 0 12px}.qdots i{flex:1;height:5px;border-radius:5px;background:#2a2160}
-.qdots i.on{background:var(--cyan)}.qdots i.ok{background:var(--lime)}.qdots i.no{background:var(--pink)}
-.qtext{font:600 16px/1.45 var(--text);margin:0 0 10px}
+.qprog{font:500 12px var(--mono);color:var(--muted)}
+.qdots{display:flex;gap:6px;margin:8px 0 12px}.qdots i{flex:1;height:5px;border-radius:5px;background:#27404e}
+.qdots i.on{background:var(--teal)}.qdots i.ok{background:var(--green)}.qdots i.no{background:var(--rose)}
+.qtext{font:500 16px/1.45 var(--text);margin:0 0 10px}
 .opts{display:grid;gap:8px}
-.opt{display:flex;align-items:center;gap:10px;text-align:left;border-radius:14px;padding:10px 12px;font:600 14px var(--text);background:#120e30}
-.opt .key{flex:0 0 26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#231b55;font:700 13px var(--mono);color:var(--gold)}
-.opt:disabled{cursor:default;transform:none;box-shadow:none;opacity:.6}
-.opt.right{opacity:1;border-color:var(--lime);background:rgba(140,255,138,.12)}.opt.right .key{background:var(--lime);color:#0b0820}
-.opt.wrong{opacity:1;border-color:var(--pink);background:rgba(255,79,163,.14)}.opt.wrong .key{background:var(--pink);color:#0b0820}
-.fb{margin-top:12px;border-radius:14px;padding:11px 13px;background:#0f0b2c;border:1px solid var(--line)}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;border-radius:8px;padding:9px 11px;background:var(--card2)}
+.opt .key{flex:0 0 26px;height:26px;display:grid;place-items:center;border-radius:6px;background:#1b3340;font:500 13px var(--mono);color:var(--amber)}
+.opt:disabled{cursor:default;opacity:.6}
+.opt.right{opacity:1;border-color:var(--green);background:rgba(143,209,158,.12)}.opt.right .key{background:var(--green);color:#0b1a10}
+.opt.wrong{opacity:1;border-color:var(--rose);background:rgba(229,139,139,.13)}.opt.wrong .key{background:var(--rose);color:#240c0c}
+.fb{margin-top:12px;border-radius:8px;padding:10px 12px;background:var(--card2);border:1px solid var(--line)}
 .fb:empty{display:none}
-.fb .verdict{font:700 15px var(--head);margin:0 0 4px}
-.fb .verdict.ok{color:var(--lime)}.fb .verdict.no{color:var(--pink)}
-.fb .corr{margin-top:8px;padding-top:8px;border-top:1px dashed #4a3d8f}
-.fb .corr b{color:var(--lime)}
+.fb .verdict{font:700 15px var(--text);margin:0 0 4px}
+.fb .verdict.ok{color:var(--green)}.fb .verdict.no{color:var(--rose)}
+.fb .corr{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.fb .corr b{color:var(--green)}
 .qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.qbtns button{flex:1 1 auto}
-.qbtns .primary{background:linear-gradient(90deg,var(--pink),#ff8a3d);border:0}
-.score{font:700 2.2rem var(--head);color:var(--gold);margin:4px 0}
+.qbtns .primary{background:var(--amber);border-color:var(--amber);color:#1a1405;font-weight:700}
+.score{font:700 2.1rem var(--text);color:var(--amber);margin:4px 0}
 .rlist{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
-.rlist li{display:flex;gap:8px;font-size:14px}.rlist .ok{color:var(--lime)}.rlist .no{color:var(--pink)}
-.sources ul{margin:6px 0 0;padding-left:20px}.sources a{color:var(--cyan)}
+.rlist li{display:flex;gap:8px;font-size:14px}.rlist .ok{color:var(--green)}.rlist .no{color:var(--rose)}
+.sources ul,.model ul{margin:6px 0 0;padding-left:20px}.sources a{color:var(--teal)}
 .note{font-size:13px;color:var(--muted)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-#stage:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media(max-width:820px){.lesson{grid-template-columns:minmax(0,1fr)}.quiz{position:static}
 .layout{grid-template-columns:minmax(0,1fr)}#stage{height:460px;min-height:0}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
@@ -97,427 +100,439 @@ h2{margin:0 0 8px;font:700 1.1rem var(--head);color:var(--gold)}
 <body>
 <div class="page">
 <header>
-  <h1>Spring Lab</h1>
-  <p><b>Drag the glowing mass and let go.</b> Ctrl + scroll or pinch with two fingers to zoom, and watch it draw its own wave. Keyboard: click the stage, then ↑ ↓ to move the mass.</p>
+  <h1>Wave Interference <span>Lab</span></h1>
+  <p><b>Drag the two sources and the probe P.</b> Drag the empty water to move the view, Ctrl + scroll or pinch to zoom. Watch where the waves add up and where they cancel, then work through the three lessons.</p>
 </header>
 <nav class="lessonbar" role="tablist" aria-label="Lessons">
   <span class="lb-title">3 lessons</span>
-  <button class="tab" role="tab" id="tab1" aria-controls="lesson1" aria-selected="true" data-l="1"><span class="n"><span>1</span></span>Hooke's law</button>
-  <button class="tab" role="tab" id="tab2" aria-controls="lesson2" aria-selected="false" data-l="2" tabindex="-1"><span class="n"><span>2</span></span>Period</button>
-  <button class="tab" role="tab" id="tab3" aria-controls="lesson3" aria-selected="false" data-l="3" tabindex="-1"><span class="n"><span>3</span></span>Damping &amp; energy</button>
+  <button class="tab" role="tab" id="tab1" aria-controls="lesson1" aria-selected="true" data-l="1"><span class="n"><span>1</span></span>Waves</button>
+  <button class="tab" role="tab" id="tab2" aria-controls="lesson2" aria-selected="false" aria-disabled="true" data-l="2"><span class="n"><span>2</span></span>Interference</button>
+  <button class="tab" role="tab" id="tab3" aria-controls="lesson3" aria-selected="false" aria-disabled="true" data-l="3"><span class="n"><span>3</span></span>Two-source pattern</button>
 </nav>
+<p id="lockmsg" aria-live="polite"></p>
 <div class="layout">
-  <canvas id="stage" class="card" tabindex="0" role="img" aria-label="A mass oscillating on a spring. Use the up and down arrow keys to move the mass, Enter to pull and release."></canvas>
+  <canvas id="stage" class="card" tabindex="0" role="img" aria-label="A ripple tank with wave sources S1 and S2 and a probe P. Drag them with the mouse or move the selected one with the arrow keys."></canvas>
   <div class="side">
     <section class="card">
-      <label for="m">Mass (m) <output id="mY"></output></label>
-      <input id="m" type="range" min="0.2" max="5" step="0.1" value="1">
-      <label for="k">Spring constant (k) <output id="kY"></output></label>
-      <input id="k" type="range" min="5" max="100" step="1" value="20">
-      <label for="b">Damping (b) <output id="bY"></output></label>
-      <input id="b" type="range" min="0" max="3" step="0.05" value="0.2">
+      <label for="lam">Wavelength (λ) <output id="lamY"></output></label>
+      <input id="lam" type="range" min="0.5" max="3" step="0.05" value="1">
+      <label for="f">Frequency (f) <output id="fY"></output></label>
+      <input id="f" type="range" min="0.2" max="2" step="0.05" value="1">
+      <label for="d">Distance between S1 and S2 (d) <output id="dY"></output></label>
+      <input id="d" type="range" min="1" max="8" step="0.1" value="4">
+      <label for="ph">Phase of S2 behind S1 <output id="phY"></output></label>
+      <input id="ph" type="range" min="0" max="360" step="5" value="0">
       <div class="buttons">
-        <button id="pull">Pull and release</button>
+        <button id="mode" aria-pressed="false">View: Waves</button>
         <button id="pause" aria-pressed="false">Pause</button>
         <button id="slow" aria-pressed="false">Slow motion</button>
-        <button id="arrows" aria-pressed="true">Arrows</button>
-        <button id="wave" aria-pressed="true">Wave trail</button>
-        <button id="sound" aria-pressed="false">Sound</button>
+        <button id="dist" aria-pressed="true">Distances</button>
+        <button id="addsrc">Add source</button>
+        <button id="remsrc">Remove source</button>
         <button id="zin">Zoom +</button>
         <button id="zout">Zoom −</button>
         <button id="reset">Reset</button>
       </div>
+      <p class="legend">Waves view: amber = crest, teal = trough. Intensity view: bright = strong, dark = nodal line (the waves cancel).</p>
     </section>
     <section class="card">
       <h2>Live values</h2>
       <dl class="values">
-        <dt>Position from equilibrium</dt><dd id="dx"></dd>
-        <dt>Velocity</dt><dd id="dv"></dd>
-        <dt>Period (formula)</dt><dd id="tf"></dd>
-        <dt>Period (measured)</dt><dd id="to"></dd>
-        <dt>Total energy</dt><dd id="en"></dd>
+        <dt>Wave speed v = f·λ</dt><dd id="vv"></dd>
+        <dt>Period T = 1/f</dt><dd id="tt"></dd>
+        <div class="sep"></div>
+        <dt>Distance P to S1 (r₁)</dt><dd id="r1"></dd>
+        <dt>Distance P to S2 (r₂)</dt><dd id="r2"></dd>
+        <dt>Path difference Δ = |r₁ − r₂|</dt><dd id="dl"></dd>
+        <dt>Δ / λ</dt><dd id="dll"></dd>
+        <dt>Phase difference at P</dt><dd id="pd"></dd>
+        <dt>Combined amplitude at P</dt><dd id="am"></dd>
+        <dt>At P the waves are</dt><dd id="vd"></dd>
+        <div class="sep"></div>
+        <dt>Fringe spacing λL/d (formula)</dt><dd id="sf"></dd>
+        <dt>Fringe spacing (measured)</dt><dd id="sm"></dd>
       </dl>
-      <div class="bar">Kinetic<span><i id="ek" style="background:var(--gold)"></i></span></div>
-      <div class="bar">Spring<span><i id="ep" style="background:var(--cyan)"></i></span></div>
-      <div class="bar">Lost<span><i id="el" style="background:var(--pink)"></i></span></div>
     </section>
   </div>
 </div>
 <div class="row">
-  <section class="card"><h2>Position vs time</h2><canvas id="graph" role="img" aria-label="Position over time"></canvas></section>
-  <section class="card"><h2>Phase portrait: velocity vs position</h2><canvas id="phase" role="img" aria-label="Velocity against position"></canvas></section>
+  <section class="card"><h2>Probe P: displacement vs time</h2><canvas id="probeGraph" role="img" aria-label="Displacement at the probe over the last ten seconds, with the contribution of each of the first two sources"></canvas>
+    <p class="legend"><span style="color:var(--teal)">teal</span> = from S1, <span style="color:var(--rose)">rose</span> = from S2, <span style="color:var(--amber)">amber</span> = the sum you would see at P. Last 10 s, as if the sliders had never moved.</p></section>
+  <section class="card"><h2>Screen: intensity along the dashed line</h2><canvas id="screenGraph" role="img" aria-label="Intensity along a vertical screen on the right of the tank"></canvas>
+    <p class="legend">Peaks are bright fringes. Green ticks mark the points where the path difference is exactly m·λ (the waves arrive in step).</p></section>
 </div>
 <section class="lesson" id="lesson1" role="tabpanel" aria-labelledby="tab1">
   <article class="card learn">
     <div class="kicker">Lesson 1 of 3</div>
-    <h2>Hooke's law: the spring pulls back</h2>
-    <p class="lead">Stretch or squeeze a spring and it pulls back towards its rest position. The further you stretch it, the harder it pulls.</p>
-    <p class="formula">F = −k · x</p>
-    <p><span class="mono">x</span> is how far the mass is from equilibrium (in metres), <span class="mono">k</span> is the stiffness of the spring (in N/m), and the minus sign means the force always points <b>back towards equilibrium</b>.</p>
+    <h2>Waves and superposition</h2>
+    <p class="lead">A wave carries a disturbance from place to place without carrying the water along. Every point of the surface just moves up and down.</p>
+    <p class="formula">v = f · λ</p>
+    <p><span class="mono">λ</span> (wavelength, m) is the distance between two crests, <span class="mono">f</span> (frequency, Hz) is how many crests pass a point each second, and <span class="mono">v</span> (m/s) is how fast the pattern travels.</p>
     <h3>Where the formula comes from</h3>
-    <p>Hooke's law is an experimental law (Robert Hooke, 1678). If you hang different weights on a spring and measure the stretch, the points lie on a straight line through zero. The slope of that line is <span class="mono">k</span>. It stays true as long as the spring is not overstretched.</p>
-    <h3>Why gravity disappears</h3>
-    <p>A hanging mass first stretches the spring by <span class="mono">d = m·g / k</span>, until the spring force equals the weight. That point is the <b>equilibrium</b> (the green dashed line). If we measure <span class="mono">x</span> from there, the weight and that extra spring force cancel, and only <span class="mono">F = −k·x</span> is left. On the stage, <b>down is +</b> and up is −.</p>
+    <p>In one period <span class="mono">T = 1/f</span> a crest moves forward by exactly one wavelength. So the speed is distance over time: <span class="mono">v = λ / T = f·λ</span>.</p>
+    <h3>Why the waves get weaker</h3>
+    <p>A circular wave spreads its energy over a circle of length 2π·r. The energy per metre falls like 1/r, and the amplitude like 1/√r. The simulation uses 1/√(1 + r/6) so that the amplitude does not become infinite at the source.</p>
+    <h3>Superposition</h3>
+    <p>When two waves meet at a point, their displacements simply <b>add</b>: <span class="mono">u = u₁ + u₂</span>. After they have crossed, each wave goes on as if nothing had happened. All of interference follows from this one rule.</p>
     <h3>Worked example</h3>
-    <div class="example">A spring with <span class="mono">k = 20 N/m</span> is pulled <span class="mono">0.3 m</span> below equilibrium.<br>
-    F = −20 × 0.3 = <b>−6 N</b>, so the spring pulls with 6 N <b>upwards</b>.<br>
-    Before you even touch it, a 1 kg mass stretches this spring by d = 9.81 / 20 ≈ <b>0.49 m</b>.</div>
-    <button class="trybtn" data-try="1,20,0,0.3">Try it: 1 kg, k = 20, pulled 0.3 m</button>
-    <p class="note">Watch the cyan force arrow: it is longest at the turning points and zero on the equilibrium line.</p>
+    <div class="example">f = 0.5 Hz and λ = 2 m: T = 1/0.5 = <b>2 s</b> and v = 0.5 × 2 = <b>1 m/s</b>.<br>
+    At one point wave 1 gives +0.5 and wave 2 gives +0.3: the sum is <b>+0.8</b>. If wave 2 gave −0.5 instead, the sum would be <b>0</b>.</div>
+    <button class="trybtn" data-try="lam=2;f=0.5">Try it: λ = 2 m, f = 0.5 Hz</button><button class="trybtn" data-try="n=1">Try it: one source only</button>
+    <p class="note">With one source there is nothing to add: you see plain circular waves. Look at the wave speed in Live values.</p>
+    <div class="task" id="task1"><span class="tick">✓</span><span><b>Task:</b> set the sliders so that the wave speed is <b>0.5 m/s</b> (the Live values show it).</span></div>
     <h3>Assumptions</h3>
-    <ul class="assume"><li>Force is proportional to stretch (ideal spring)</li><li>The spring itself has no mass</li><li>Stretch stays within the elastic limit</li><li>Motion only up and down</li></ul>
+    <ul class="assume"><li>Surface waves in two dimensions</li><li>Small amplitude, so superposition holds</li><li>Same speed everywhere, no reflection at the edges</li><li>Sources have been running for a long time</li></ul>
   </article>
   <aside class="card quiz" aria-labelledby="qt1"><div class="qhead"><h2 id="qt1">Check yourself</h2><span class="qprog"></span></div><div class="qbody"></div></aside>
 </section>
 <section class="lesson" id="lesson2" role="tabpanel" aria-labelledby="tab2" hidden>
   <article class="card learn">
     <div class="kicker">Lesson 2 of 3</div>
-    <h2>Period: how fast it bounces</h2>
-    <p class="lead">The period <span class="mono">T</span> is the time for one full bounce: down, up and back to the start.</p>
-    <p class="formula">T = 2π √(m / k)</p>
+    <h2>Interference: add up or cancel</h2>
+    <p class="lead">When two sources make waves, each point of the water receives both. Whether they help or fight each other depends on how much farther the wave from one source had to travel.</p>
+    <p class="formula">Δ = m·λ → add up<br>Δ = (m + ½)·λ → cancel</p>
+    <p><span class="mono">Δ = |r₁ − r₂|</span> is the path difference and <span class="mono">m = 0, 1, 2, …</span>. This is for two sources that are in phase.</p>
     <h3>Where the formula comes from</h3>
     <ol class="steps">
-      <li>Newton's second law: <span class="mono">F = m·a</span>. Put in Hooke's law: <span class="mono">m·a = −k·x</span>, so <span class="mono">a = −(k/m)·x</span>.</li>
-      <li>The acceleration always points back and grows with the distance. A cosine wave does exactly this: <span class="mono">x(t) = A·cos(ωt)</span> gives <span class="mono">a = −ω²·x</span>.</li>
-      <li>Comparing the two: <span class="mono">ω² = k/m</span>, so <span class="mono">ω = √(k/m)</span>.</li>
-      <li>One full bounce is when <span class="mono">ω·T = 2π</span>, so <span class="mono">T = 2π/ω = 2π √(m/k)</span>.</li>
+      <li>The wave from source i reaches P with the phase <span class="mono">2π·rᵢ/λ</span> (one full turn per wavelength travelled).</li>
+      <li>The phase difference between the two waves at P is <span class="mono">δ = 2π(r₂ − r₁)/λ = 2π·Δ/λ</span>.</li>
+      <li>The waves add fully (crest meets crest) when δ is a whole number of turns: <span class="mono">δ = 2π·m</span>, so <span class="mono">Δ = m·λ</span>.</li>
+      <li>They cancel (crest meets trough) when δ is a half turn more: <span class="mono">δ = 2π·(m + ½)</span>, so <span class="mono">Δ = (m + ½)·λ</span>.</li>
     </ol>
-    <p>Notice what is <b>not</b> in the formula: the amplitude <span class="mono">A</span> (a big pull and a small pull take the same time) and gravity <span class="mono">g</span> (the same spring bounces at the same rate on the Moon).</p>
+    <p>If S2 is behind S1 by a phase φ, add φ to δ. A delay of 180° swaps the two conditions.</p>
     <h3>Worked example</h3>
-    <div class="example">m = 1 kg, k = 20 N/m: ω = √20 = 4.47 rad/s, so T = 2π / 4.47 = <b>1.405 s</b>.<br>
-    A 4 kg mass: T = 2π √(4/20) = <b>2.81 s</b>. Four times the mass gives twice the period, because √4 = 2.</div>
-    <button class="trybtn" data-try="1,20,0,1">Try it: 1 kg</button><button class="trybtn" data-try="4,20,0,1">Try it: 4 kg</button>
-    <p class="note">Compare "Period (formula)" and "Period (measured)" in Live values. The measured value is the time between two crossings of the equilibrium line in the same direction.</p>
+    <div class="example">λ = 1 m. P is 3 m from S1 and 5 m from S2: Δ = 2 m = 2λ, so the waves <b>add up</b> and the amplitude is nearly doubled.<br>
+    Move P a little so that Δ = 2.5 m = 2.5λ: now crest meets trough and the waves <b>cancel</b>.<br>
+    On the centre line Δ = 0 (constructive). With S2 delayed by 180° the same point becomes <b>destructive</b>.</div>
+    <button class="trybtn" data-try="lam=1;d=4;ph=0;px=-3;py=2;n=2">Try it: Δ = 2λ</button><button class="trybtn" data-try="lam=1;d=4;ph=0;px=-3;py=2.71;n=2">Try it: Δ = 2.5λ</button><button class="trybtn" data-try="lam=1;d=4;ph=180;px=0;py=0;n=2">Try it: 180° on the centre line</button>
+    <p class="note">Check "Combined amplitude at P" in Live values. It is 100 % when the waves are perfectly in step. It is not exactly 0 % at a cancelling point because the farther source is a little weaker.</p>
+    <div class="task" id="task2"><span class="tick">✓</span><span><b>Task:</b> drag the probe P to a point where the waves <b>cancel</b> (Live values say "destructive").</span></div>
     <h3>Assumptions</h3>
-    <ul class="assume"><li>Everything from lesson 1</li><li>No damping (b = 0)</li></ul>
-    <p class="note">The table's formula also includes damping. With the default b = 0.2 it gives almost the same value (1.405 s).</p>
+    <ul class="assume"><li>Everything from lesson 1</li><li>Both sources have the same frequency</li><li>The phase offset between them stays constant</li></ul>
   </article>
   <aside class="card quiz" aria-labelledby="qt2"><div class="qhead"><h2 id="qt2">Check yourself</h2><span class="qprog"></span></div><div class="qbody"></div></aside>
 </section>
 <section class="lesson" id="lesson3" role="tabpanel" aria-labelledby="tab3" hidden>
   <article class="card learn">
     <div class="kicker">Lesson 3 of 3</div>
-    <h2>Damping and energy</h2>
-    <p class="lead">A real spring slowly stops. Where does its energy go?</p>
-    <p class="formula">E = ½·m·v² + ½·k·x²</p>
-    <h3>Energy without damping</h3>
-    <p>Kinetic energy <span class="mono">½mv²</span> (gold bar) is largest at equilibrium, where the mass is fastest. Spring energy <span class="mono">½kx²</span> (cyan bar) is largest at the turning points. They keep trading places and the <b>total stays the same</b>.</p>
-    <h3>Adding damping</h3>
-    <p>Air and friction push against the motion with a force <span class="mono">F = −b·v</span>. The full equation becomes</p>
-    <p class="formula">a = (−k·x − b·v) / m</p>
-    <p>This is exactly what the simulation calculates, in steps of 1 millisecond: first the acceleration, then the new velocity, then the new position. Every second, the damping turns <span class="mono">b·v²</span> joules into heat (pink "Lost" bar).</p>
-    <h3>Damping changes the period, and can stop the bounce</h3>
-    <p>With damping the angular frequency is <span class="mono">ω = √(k/m − (b/2m)²)</span>, so the period gets a little longer. If <span class="mono">b ≥ 2√(k·m)</span> (<b>critical damping</b>), the number under the root is zero or negative: the mass creeps back to equilibrium <b>without oscillating</b>.</p>
+    <h2>The two-source pattern</h2>
+    <p class="lead">Put the sources side by side and the cancelling points do not stay random: they line up along fixed curves called nodal lines. This is the pattern of Young's double-slit experiment.</p>
+    <p class="formula">Δy = λ · L / d</p>
+    <p>On a screen at distance <span class="mono">L</span>, the bright fringes are <span class="mono">Δy</span> apart. <span class="mono">d</span> is the distance between the sources.</p>
+    <h3>Where the formula comes from</h3>
+    <ol class="steps">
+      <li>Far from the sources, the two paths to a screen point at height y are nearly parallel. The path difference is about <span class="mono">Δ = d·sin θ</span>.</li>
+      <li>For a small angle, <span class="mono">sin θ ≈ tan θ = y/L</span>, so <span class="mono">Δ ≈ d·y/L</span>.</li>
+      <li>A bright fringe needs <span class="mono">Δ = m·λ</span>, so <span class="mono">yₘ = m·λ·L/d</span>.</li>
+      <li>Two neighbouring fringes (m and m + 1) differ by <span class="mono">Δy = λ·L/d</span>.</li>
+    </ol>
     <h3>Worked example</h3>
-    <div class="example">m = 0.2 kg, k = 5 N/m: critical damping is b = 2√(5 × 0.2) = <b>2 kg/s</b>.<br>
-    With b = 1: ω = √(25 − 6.25) = 4.33 rad/s, so T = <b>1.451 s</b> (without damping 1.257 s).<br>
-    With b = 3 (more than 2): <b>no oscillation</b>.</div>
-    <button class="trybtn" data-try="0.2,5,1,1">Try it: b = 1</button><button class="trybtn" data-try="0.2,5,3,1">Try it: b = 3</button><button class="trybtn" data-try="1,20,0,1">Try it: no damping</button>
+    <div class="example">λ = 1 m, d = 4 m, and the screen is L = 12 m from the sources: Δy = 1 × 12 / 4 = <b>3 m</b>.<br>
+    Double the distance to d = 8 m: Δy = <b>1.5 m</b>, the fringes get finer. The page also measures the spacing from the intensity curve. It comes out about 3.1 m, a little larger, because the formula is for a screen very far away and here L is only 12 m. The farther apart the sources, the bigger the difference.</div>
+    <button class="trybtn" data-try="lam=1;d=4;ph=0;mode=int;n=2">Try it: d = 4 m</button><button class="trybtn" data-try="lam=1;d=8;ph=0;mode=int;n=2">Try it: d = 8 m</button><button class="trybtn" data-try="lam=1;d=4;ph=180;mode=int;n=2">Try it: 180° phase</button>
+    <p class="note">In the Intensity view the dark curves are the nodal lines. Add a third or fourth source and watch the pattern change.</p>
+    <div class="task" id="task3"><span class="tick">✓</span><span><b>Task:</b> use λ and d to make the fringe spacing from the formula about <b>2.0 m</b> (between 1.8 and 2.2 m).</span></div>
     <h3>Assumptions</h3>
-    <ul class="assume"><li>Damping force proportional to speed</li><li>Spring and mass as in lesson 1</li></ul>
-    <p class="note">The step-by-step calculation is not perfectly exact: with b = 0 the "Lost" bar stays under about 0.5 %, a small numerical error.</p>
+    <ul class="assume"><li>The screen is far away compared with d</li><li>Only two sources, one above the other</li><li>Small angles</li><li>Waves of nearly equal strength on the screen</li></ul>
   </article>
   <aside class="card quiz" aria-labelledby="qt3"><div class="qhead"><h2 id="qt3">Check yourself</h2><span class="qprog"></span></div><div class="qbody"></div></aside>
 </section>
 <div class="row">
+  <section class="card model"><h2>Model and assumptions</h2>
+    <ul>
+      <li>Each source sends circular waves: displacement = a(r)·sin(2π·r/λ − 2π·f·t + φ), with amplitude a(r) = 1/√(1 + r/6).</li>
+      <li>The picture is the exact sum of these waves at every point (superposition). No grid simulation is used, so there is no numerical drift.</li>
+      <li>The sources have been running for a long time and the edges do not reflect.</li>
+      <li>Intensity is the average of the squared displacement. In the Intensity view each point is shown relative to its own maximum, so fringes stay visible far from the sources.</li>
+      <li>Lengths in metres, time in seconds. The screen is the dashed line at x = +6 m.</li>
+    </ul>
+  </section>
   <section class="card sources"><h2>Sources</h2>
     <ul>
-      <li><a href="https://openstax.org/books/university-physics-volume-1/pages/15-1-simple-harmonic-motion" target="_blank" rel="noopener">OpenStax University Physics Vol. 1, §15.1 Simple Harmonic Motion</a> (Hooke's law, period)</li>
-      <li><a href="https://openstax.org/books/university-physics-volume-1/pages/15-2-energy-in-simple-harmonic-motion" target="_blank" rel="noopener">OpenStax University Physics Vol. 1, §15.2 Energy in Simple Harmonic Motion</a></li>
-      <li><a href="https://openstax.org/books/university-physics-volume-1/pages/15-5-damped-oscillations" target="_blank" rel="noopener">OpenStax University Physics Vol. 1, §15.5 Damped Oscillations</a> (damped frequency, critical damping)</li>
+      <li><a href="https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves" target="_blank" rel="noopener">OpenStax University Physics Vol. 1, §16.1 Traveling Waves</a> (speed, wavelength, frequency)</li>
+      <li><a href="https://openstax.org/books/university-physics-volume-1/pages/16-5-interference-of-waves" target="_blank" rel="noopener">OpenStax University Physics Vol. 1, §16.5 Interference of Waves</a> (superposition, constructive and destructive)</li>
+      <li><a href="https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference" target="_blank" rel="noopener">OpenStax University Physics Vol. 3, §3.1 Young's Double-Slit Interference</a> (fringe positions and spacing)</li>
     </ul>
   </section>
 </div>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const stage=$('stage'),graph=$('graph'),phaseCanvas=$('phase');
+const stage=$('stage'),probeG=$('probeGraph'),screenG=$('screenGraph');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let x=1,v=0,t=0,scale=130,holding=false,paused=false,slowMo=false,showArrows=true,showWave=true,E0=10;
-let trace=[],lastCross=null,measured=null,sparks=[];
-const m=()=>+$('m').value,k=()=>+$('k').value,b=()=>+$('b').value;
+const TAU=Math.PI*2,SRC_X=-6,SCREEN_X=6,EXTRA=[[-9,0],[-3,0]];
+let sources=[],probe={x:0,y:0},view={cx:0,cy:0,s:40},t=0,paused=false,slowMo=false,mode='waves',showDist=true,selected='probe',moved=false;
+const lam=()=>+$('lam').value,fr=()=>+$('f').value,dd=()=>+$('d').value,ph=()=>+$('ph').value*Math.PI/180;
 const clamp=(s,a,u)=>Math.min(u,Math.max(a,s));
-const stars=Array.from({length:70},()=>[Math.random(),Math.random(),Math.random()]);
+const amp=r=>1/Math.sqrt(1+r/6);
+const phi=i=>i===1?ph():0;
 
-function resetMeasure(){lastCross=null;measured=null;}
-// Physics: one small time step
-function step(dt){
-  const a=(-k()*x-b()*v)/m();
-  v+=a*dt;
-  const previous=x;
-  x+=v*dt;t+=dt;
-  // Period: time between two crossings of equilibrium in the same direction
-  if(previous<0&&x>=0&&Math.abs(v)>0.002){
-    const an=t-dt*x/(x-previous);
-    if(lastCross!==null)measured=an-lastCross;
-    lastCross=an;
-  }
+function layout(n,d){
+  const s=[];
+  if(n===1)s.push({x:SRC_X,y:0});
+  else{s.push({x:SRC_X,y:d/2},{x:SRC_X,y:-d/2});for(let i=2;i<n;i++)s.push({x:EXTRA[i-2][0],y:EXTRA[i-2][1]});}
+  return s;
 }
-function release(pos){x=pos;v=0;t=0;trace=[];E0=0.5*k()*x*x;resetMeasure();}
-function burst(){
-  if(calm)return;
-  for(let i=0;i<30;i++){const a=Math.random()*7,h=40+Math.random()*150;
-    sparks.push({dx:0,dy:0,vx:Math.cos(a)*h,vy:Math.sin(a)*h,life:1,color:['#ff4fa3','#ffd23f','#35e6ff'][i%3]});}
+function fitView(){const W=stage.clientWidth,H=stage.clientHeight;view.cx=0;view.cy=0;view.s=clamp(Math.min(W/17,H/15.5),16,70);}
+function wave(x,y,tt){let u=0;for(let i=0;i<sources.length;i++){const r=Math.hypot(x-sources[i].x,y-sources[i].y);u+=amp(r)*Math.sin(TAU*r/lam()-TAU*fr()*tt+phi(i));}return u;}
+function phasor(x,y){let re=0,im=0,S=0;for(let i=0;i<sources.length;i++){const r=Math.hypot(x-sources[i].x,y-sources[i].y),a=amp(r),th=TAU*r/lam()+phi(i);re+=a*Math.cos(th);im+=a*Math.sin(th);S+=a;}return {A:Math.hypot(re,im),S};}
+
+// ---- colour maps ----
+function lut(stops){const o=new Uint8ClampedArray(256*3);for(let i=0;i<256;i++){const p=i/255;let a=stops[0],b=stops[stops.length-1];
+  for(let j=0;j<stops.length-1;j++)if(p>=stops[j][0]&&p<=stops[j+1][0]){a=stops[j];b=stops[j+1];break;}
+  const q=b[0]===a[0]?0:(p-a[0])/(b[0]-a[0]);for(let c=0;c<3;c++)o[i*3+c]=a[1+c]+(b[1+c]-a[1+c])*q;}return o;}
+const DIV=lut([[0,84,196,214],[.25,28,92,112],[.5,14,30,40],[.75,120,92,28],[1,244,190,80]]);
+const SEQ=lut([[0,14,30,40],[.45,36,102,124],[.8,214,160,60],[1,255,232,160]]);
+const off=document.createElement('canvas'),octx=off.getContext('2d');let img=null;
+function renderField(W,H){
+  const cell=3,w=Math.ceil(W/cell),h=Math.ceil(H/cell);
+  if(off.width!==w||off.height!==h){off.width=w;off.height=h;img=octx.createImageData(w,h);}
+  const d=img.data,n=sources.length,sx=sources.map(s=>s.x),sy=sources.map(s=>s.y),sp=sources.map((s,i)=>phi(i));
+  const k=TAU/lam(),wt=TAU*fr()*t,inten=mode==='int';
+  for(let j=0;j<h;j++){
+    const wy=view.cy-((j+.5)*cell-H/2)/view.s;
+    for(let i=0;i<w;i++){
+      const wx=view.cx+((i+.5)*cell-W/2)/view.s;
+      let idx;
+      if(!inten){let u=0;for(let q=0;q<n;q++){const r=Math.hypot(wx-sx[q],wy-sy[q]);u+=Math.sin(k*r-wt+sp[q])/Math.sqrt(1+r/6);}
+        idx=Math.round((clamp(u/n*1.35,-1,1)*.5+.5)*255);d[(j*w+i)*4]=DIV[idx*3];d[(j*w+i)*4+1]=DIV[idx*3+1];d[(j*w+i)*4+2]=DIV[idx*3+2];}
+      else{let re=0,im=0,S=0;for(let q=0;q<n;q++){const r=Math.hypot(wx-sx[q],wy-sy[q]),a=1/Math.sqrt(1+r/6),th=k*r+sp[q];re+=a*Math.cos(th);im+=a*Math.sin(th);S+=a;}
+        const v=Math.pow(Math.hypot(re,im)/S,1.6);idx=Math.round(clamp(v,0,1)*255);d[(j*w+i)*4]=SEQ[idx*3];d[(j*w+i)*4+1]=SEQ[idx*3+1];d[(j*w+i)*4+2]=SEQ[idx*3+2];}
+      d[(j*w+i)*4+3]=255;
+    }
+  }
+  octx.putImageData(img,0,0);
+}
+function prepare(c){const dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return {g,w,h};}
+const toScr=(x,y,W,H)=>({x:W/2+(x-view.cx)*view.s,y:H/2-(y-view.cy)*view.s});
+const toWorld=(px,py)=>({x:view.cx+(px-stage.clientWidth/2)/view.s,y:view.cy-(py-stage.clientHeight/2)/view.s});
+
+function drawStage(){
+  const {g,w,h}=prepare(stage);
+  renderField(w,h);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(off,0,0,w,h);
+  g.font='500 12px "DM Mono",Consolas,monospace';
+  // screen line
+  const sc=toScr(SCREEN_X,0,w,h);
+  g.strokeStyle='rgba(233,241,244,.7)';g.setLineDash([7,6]);g.lineWidth=1.5;g.beginPath();g.moveTo(sc.x,0);g.lineTo(sc.x,h);g.stroke();g.setLineDash([]);
+  g.fillStyle='#e9f1f4';g.textAlign='right';g.fillText('screen',sc.x-6,16);g.textAlign='left';
+  // distance lines
+  const P=toScr(probe.x,probe.y,w,h);
+  if(showDist&&sources.length>0){
+    g.lineWidth=1.3;
+    sources.slice(0,2).forEach((s,i)=>{const q=toScr(s.x,s.y,w,h);g.strokeStyle=i?'rgba(229,139,139,.85)':'rgba(79,195,212,.9)';g.beginPath();g.moveTo(q.x,q.y);g.lineTo(P.x,P.y);g.stroke();
+      const r=Math.hypot(probe.x-s.x,probe.y-s.y);const txt='r'+(i+1)+' = '+r.toFixed(2)+' m',tx=(q.x+P.x)/2+6,ty=(q.y+P.y)/2-6,tw=g.measureText(txt).width;
+      g.fillStyle='rgba(14,26,33,.82)';g.fillRect(tx-4,ty-12,tw+8,17);g.fillStyle=i?'#f0a5a5':'#7fd9e6';g.fillText(txt,tx,ty);});
+  }
+  // sources
+  sources.forEach((s,i)=>{const q=toScr(s.x,s.y,w,h);const pulse=calm?0:Math.sin(TAU*fr()*t)*2;
+    g.strokeStyle='rgba(233,241,244,.6)';g.lineWidth=1.5;g.beginPath();g.arc(q.x,q.y,15+pulse,0,7);g.stroke();
+    g.fillStyle=i===1?'#e58b8b':'#4fc3d4';g.beginPath();g.arc(q.x,q.y,9,0,7);g.fill();
+    if(selected===i){g.strokeStyle='#f2b84b';g.lineWidth=2;g.beginPath();g.arc(q.x,q.y,20,0,7);g.stroke();}
+    g.fillStyle='#e9f1f4';g.fillText('S'+(i+1),q.x+12,q.y-14);});
+  // probe
+  g.strokeStyle='#0e1a21';g.lineWidth=4;g.beginPath();g.arc(P.x,P.y,9,0,7);g.stroke();
+  g.strokeStyle='#f2b84b';g.lineWidth=2.2;g.beginPath();g.arc(P.x,P.y,9,0,7);g.moveTo(P.x-15,P.y);g.lineTo(P.x+15,P.y);g.moveTo(P.x,P.y-15);g.lineTo(P.x,P.y+15);g.stroke();
+  if(selected==='probe'){g.beginPath();g.arc(P.x,P.y,20,0,7);g.stroke();}
+  g.fillStyle='#f2b84b';g.fillText('P',P.x+12,P.y-12);
+  // scale bar
+  const nice=[.5,1,2,5,10];let len=nice[0];for(const n of nice)if(n*view.s<=150)len=n;
+  g.strokeStyle='#e9f1f4';g.lineWidth=2;g.beginPath();g.moveTo(14,h-18);g.lineTo(14+len*view.s,h-18);g.moveTo(14,h-23);g.lineTo(14,h-13);g.moveTo(14+len*view.s,h-23);g.lineTo(14+len*view.s,h-13);g.stroke();
+  g.fillStyle='#e9f1f4';g.fillText(len+' m',14,h-28);
+  g.textAlign='right';g.fillStyle='rgba(233,241,244,.7)';g.fillText(mode==='int'?'Intensity view':'Waves view',w-10,h-10);g.textAlign='left';
+}
+function drawProbeGraph(){
+  const {g,w,h}=prepare(probeG),span=10,n=sources.length;
+  let S=0;for(let i=0;i<n;i++)S+=amp(Math.hypot(probe.x-sources[i].x,probe.y-sources[i].y));S=Math.max(S,0.3)*1.1;
+  g.strokeStyle='rgba(190,215,225,.3)';g.lineWidth=1;g.beginPath();g.moveTo(34,h/2);g.lineTo(w,h/2);g.moveTo(34,0);g.lineTo(34,h);g.stroke();
+  g.font='11px "DM Mono",Consolas,monospace';g.fillStyle='#9db3bd';g.fillText('+'+S.toFixed(1),2,11);g.fillText('0',22,h/2+4);g.fillText('−'+S.toFixed(1),2,h-4);g.fillText('last 10 s',w-62,h/2-5);
+  const N=260;
+  const line=(col,lw,fn)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();for(let i=0;i<=N;i++){const tt=t-span+span*i/N,px=34+(w-34)*i/N;const y=h/2-fn(tt)/S*(h/2);i?g.lineTo(px,y):g.moveTo(px,y);}g.stroke();};
+  const one=(i,tt)=>{const s=sources[i],r=Math.hypot(probe.x-s.x,probe.y-s.y);return amp(r)*Math.sin(TAU*r/lam()-TAU*fr()*tt+phi(i));};
+  if(n>=1)line('rgba(79,195,212,.8)',1.5,tt=>one(0,tt));
+  if(n>=2)line('rgba(229,139,139,.8)',1.5,tt=>one(1,tt));
+  line('#f2b84b',2.6,tt=>wave(probe.x,probe.y,tt));
+}
+const SCR_N=400,SCR_Y=8;
+function screenProfile(){const a=new Float64Array(SCR_N+1);let mx=0;for(let i=0;i<=SCR_N;i++){const y=-SCR_Y+2*SCR_Y*i/SCR_N,p=phasor(SCREEN_X,y);a[i]=p.A*p.A;if(a[i]>mx)mx=a[i];}return {a,mx};}
+function measureSpacing(prof){
+  const {a,mx}=prof;const pk=[];
+  for(let i=1;i<SCR_N;i++){const y=-SCR_Y+2*SCR_Y*i/SCR_N;if(Math.abs(y)<=6.5&&a[i]>a[i-1]&&a[i]>=a[i+1]&&a[i]>0.35*mx){
+    const l=a[i-1],c=a[i],r=a[i+1],den=l-2*c+r,off=den?0.5*(l-r)/den:0;pk.push(-SCR_Y+2*SCR_Y*(i+off)/SCR_N);}}
+  if(pk.length<2)return null;let s=0;for(let i=1;i<pk.length;i++)s+=pk[i]-pk[i-1];return s/(pk.length-1);
+}
+function aligned(){return sources.length===2&&Math.abs(sources[0].x-sources[1].x)<0.05&&Math.abs(sources[0].y+sources[1].y)<0.05;}
+function predicted(){if(!aligned())return null;const L=SCREEN_X-sources[0].x,d=Math.abs(sources[0].y-sources[1].y);return d<0.01?null:lam()*L/d;}
+function drawScreenGraph(prof,pred){
+  const {g,w,h}=prepare(screenG),{a,mx}=prof;
+  g.strokeStyle='rgba(190,215,225,.3)';g.lineWidth=1;g.beginPath();g.moveTo(0,h-22);g.lineTo(w,h-22);g.moveTo(w/2,0);g.lineTo(w/2,h-22);g.stroke();
+  g.font='11px "DM Mono",Consolas,monospace';g.fillStyle='#9db3bd';g.fillText('−8 m',4,h-6);g.fillText('0',w/2-3,h-6);g.fillText('+8 m',w-36,h-6);g.fillText('intensity',6,12);
+  g.strokeStyle='#f2b84b';g.lineWidth=2.4;g.beginPath();
+  for(let i=0;i<=SCR_N;i++){const px=w*i/SCR_N,py=(h-26)-a[i]/(mx||1)*(h-36);i?g.lineTo(px,py):g.moveTo(px,py);}g.stroke();
+  if(sources.length===2){g.strokeStyle='#8fd19e';g.lineWidth=1.6;
+    const hh=y=>{const r1=Math.hypot(SCREEN_X-sources[0].x,y-sources[0].y),r2=Math.hypot(SCREEN_X-sources[1].x,y-sources[1].y);return (TAU*(r2-r1)/lam()+ph())/TAU;};
+    let prev=hh(-SCR_Y);
+    for(let i=1;i<=SCR_N;i++){const y=-SCR_Y+2*SCR_Y*i/SCR_N,cur=hh(y);if(Math.floor(cur)!==Math.floor(prev)){const m=Math.max(Math.floor(cur),Math.floor(prev)),q=(m-prev)/(cur-prev),yy=-SCR_Y+2*SCR_Y*(i-1+q)/SCR_N,px=w*(yy+SCR_Y)/(2*SCR_Y);
+      g.beginPath();g.moveTo(px,h-22);g.lineTo(px,h-11);g.stroke();}prev=cur;}}
+}
+function probeInfo(){
+  if(sources.length<2)return null;
+  const r1=Math.hypot(probe.x-sources[0].x,probe.y-sources[0].y),r2=Math.hypot(probe.x-sources[1].x,probe.y-sources[1].y);
+  let delta=TAU*(r2-r1)/lam()+ph();delta=Math.atan2(Math.sin(delta),Math.cos(delta));
+  const p=phasor(probe.x,probe.y);
+  return {r1,r2,D:Math.abs(r1-r2),delta,cos:Math.cos(delta),amp:p.S?p.A/p.S:0};
+}
+function updateValues(prof,pred,meas){
+  $('vv').textContent=(fr()*lam()).toFixed(2)+' m/s';$('tt').textContent=(1/fr()).toFixed(2)+' s';
+  const pi=probeInfo();
+  if(sources.length>=1)$('r1').textContent=Math.hypot(probe.x-sources[0].x,probe.y-sources[0].y).toFixed(2)+' m';
+  if(pi){$('r2').textContent=pi.r2.toFixed(2)+' m';$('dl').textContent=pi.D.toFixed(2)+' m';$('dll').textContent=(pi.D/lam()).toFixed(2);
+    $('pd').textContent=Math.abs(pi.delta*180/Math.PI).toFixed(0)+'°';$('am').textContent=(pi.amp*100).toFixed(0)+' %';
+    $('vd').textContent=pi.cos>0.9?'constructive':pi.cos<-0.9?'destructive':'in between';}
+  else{['r2','dl','dll','pd','am'].forEach(i=>$(i).textContent='—');$('vd').textContent=sources.length?'one source':'—';}
+  $('sf').textContent=pred?pred.toFixed(2)+' m':'—';$('sm').textContent=meas?meas.toFixed(2)+' m':'—';
+  $('lamY').textContent=lam().toFixed(2)+' m';$('fY').textContent=fr().toFixed(2)+' Hz';
+  $('phY').textContent=Math.round(ph()*180/Math.PI)+'°';
+  const dist=sources.length>=2?Math.hypot(sources[0].x-sources[1].x,sources[0].y-sources[1].y):0;$('dY').textContent=dist.toFixed(1)+' m';
+}
+function updateTasks(pred,pi){
+  const tests={1:Math.abs(fr()*lam()-0.5)<0.03,2:!!pi&&pi.cos<-0.95,3:!!pred&&pred>=1.8&&pred<=2.2};
+  for(const n of [1,2,3])if(tests[n])$('task'+n).classList.add('ok');
 }
 
-function prepare(c){
-  const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
-  if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
-  const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
-  return {g,w,h};
-}
-const restY=h=>h*0.52;
-const centreX=w=>showWave?w*0.34:w*0.5;
-function drawArrow(g,px,py,len,color,text,leftSide){
-  if(Math.abs(len)<6)return;
-  const dir=Math.sign(len);
-  g.strokeStyle=g.fillStyle=color;g.lineWidth=4;g.shadowColor=color;g.shadowBlur=10;
-  g.beginPath();g.moveTo(px,py);g.lineTo(px,py+len-dir*8);g.stroke();
-  g.beginPath();g.moveTo(px,py+len);g.lineTo(px-7,py+len-dir*10);g.lineTo(px+7,py+len-dir*10);g.fill();
-  g.shadowBlur=0;g.font='600 13px Inter,"Segoe UI",sans-serif';g.textAlign=leftSide?'right':'left';g.fillText(text,px+(leftSide?-10:10),py+len);g.textAlign='left';
-}
-// 3D-looking coil: back halves first (dark), front halves on top (bright)
-function drawSpring(g,cx,upper,lower){
-  const turns=12,steps=turns*40,r=30,len=lower-upper-24;
-  const point=i=>{const a=i/steps*turns*Math.PI*2;return [cx+Math.sin(a)*r,upper+12+len*i/steps+Math.cos(a)*7,Math.cos(a)];};
-  const stretch=clamp(Math.abs(x)/1.5,0,1),hue=190+stretch*140; // cyan to pink with stretch
-  for(const front of [false,true]){
-    g.strokeStyle=front?`hsl(${hue} 100% 68%)`:`hsl(${hue} 60% 34%)`;g.lineWidth=front?5:4;g.lineCap='round';
-    g.shadowColor=`hsl(${hue} 100% 60%)`;g.shadowBlur=front?12:0;
-    g.beginPath();let drawing=false;
-    for(let i=0;i<=steps;i++){const [px,py,z]=point(i);
-      if((z>=0)===front){drawing?g.lineTo(px,py):g.moveTo(px,py);drawing=true;}else drawing=false;}
-    g.stroke();
-  }
-  g.shadowBlur=0;g.strokeStyle=`hsl(${hue} 100% 68%)`;g.lineWidth=4;
-  g.beginPath();g.moveTo(cx,upper);g.lineTo(...point(0).slice(0,2));g.moveTo(...point(steps).slice(0,2));g.lineTo(cx,lower);g.stroke();
-}
-// "Boing" made with the Web Audio API: the pitch and wobble depend on k and m, the volume on the stretch
-let soundOn=false,audio=null;
-function playBoing(){
-  const Ctx=window.AudioContext||window.webkitAudioContext;
-  if(!soundOn||!Ctx)return;
-  audio=audio||new Ctx();audio.resume();
-  const now=audio.currentTime,w=Math.sqrt(k()/m()),strength=clamp(Math.abs(x),0.1,1.5)/1.5;
-  const tone=audio.createOscillator(),wobble=audio.createOscillator(),depth=audio.createGain(),volume=audio.createGain();
-  tone.type='triangle';tone.frequency.setValueAtTime(140+w*35,now);tone.frequency.exponentialRampToValueAtTime(90+w*18,now+0.9);
-  wobble.frequency.value=6+w*1.5;depth.gain.setValueAtTime(70*strength,now);depth.gain.exponentialRampToValueAtTime(1,now+0.9);
-  volume.gain.setValueAtTime(0.001,now);volume.gain.exponentialRampToValueAtTime(0.1+0.3*strength,now+0.02);volume.gain.exponentialRampToValueAtTime(0.001,now+1);
-  wobble.connect(depth);depth.connect(tone.frequency);tone.connect(volume);volume.connect(audio.destination);
-  tone.start(now);wobble.start(now);tone.stop(now+1.05);wobble.stop(now+1.05);
-}
-// Where the mass was at an earlier moment
-function pastPosition(when){
-  for(let i=trace.length-1;i>=0;i--)if(trace[i][0]<=when)return trace[i][1];
+// ---- interaction ----
+const fingers=new Map();let pinch=0,drag=null,scrolling=null;
+const getPos=e=>{const r=stage.getBoundingClientRect();return {x:e.clientX-r.left-stage.clientLeft,y:e.clientY-r.top-stage.clientTop};};
+function hit(p){
+  const W=stage.clientWidth,H=stage.clientHeight,rad=20;
+  const P=toScr(probe.x,probe.y,W,H);if(Math.hypot(P.x-p.x,P.y-p.y)<rad)return 'probe';
+  for(let i=sources.length-1;i>=0;i--){const q=toScr(sources[i].x,sources[i].y,W,H);if(Math.hypot(q.x-p.x,q.y-p.y)<rad)return i;}
   return null;
 }
-// Trail behind the mass: the faster it moves, the longer and brighter it is
-function drawTrail(g,cx,y0,size){
-  const fast=clamp(Math.abs(v)/4,0,1);
-  if(holding||fast<0.08)return;
-  for(let i=14;i>=1;i--){
-    const pos=pastPosition(t-i*0.016);
-    if(pos===null)continue;
-    const fade=1-i/15;
-    g.globalAlpha=fast*fade*0.45;
-    g.fillStyle=`hsl(${330+i*10} 100% 62%)`;
-    g.beginPath();g.arc(cx,y0+pos*scale,size/2*(0.45+0.55*fade),0,7);g.fill();
-  }
-  g.globalAlpha=1;
-}
-function drawStage(clock,elapsed){
-  const {g,w,h}=prepare(stage),cx=centreX(w),y0=restY(h),y=y0+x*scale,size=40+Math.cbrt(m())*26,ceilingY=34;
-  for(const [a,c,d] of stars){g.globalAlpha=0.15+0.5*d*(calm?1:0.6+0.4*Math.sin(clock/700+a*40));g.fillStyle='#fff';g.fillRect(a*w,c*h,2,2);}
-  g.globalAlpha=1;
-  g.font='12px "JetBrains Mono",Consolas,monospace';g.fillStyle='#8f86c4';g.strokeStyle='rgba(150,130,255,.14)';g.lineWidth=1;
-  const gap=scale>180?0.25:scale>70?0.5:1;
-  for(let s=-Math.floor(y0/scale/gap)*gap;s*scale+y0<h-8;s+=gap){
-    const cy=y0+s*scale;if(cy<ceilingY+14)continue;
-    g.beginPath();g.moveTo(58,cy);g.lineTo(w-10,cy);g.stroke();g.fillText(s.toFixed(2),12,cy+4);
-  }
-  g.strokeStyle='#8cff8a';g.setLineDash([8,7]);g.lineWidth=1.5;g.beginPath();g.moveTo(58,y0);g.lineTo(w-10,y0);g.stroke();g.setLineDash([]);
-  g.fillStyle='#8cff8a';g.textAlign='right';g.fillText('equilibrium',w-14,y0-7);g.fillStyle='#8f86c4';g.fillText('x in metres · down = +',w-14,20);g.textAlign='left';
-  // The mass draws its motion towards the right
-  if(showWave&&trace.length>1){
-    const start=cx+size/2,speed=(w-start-12)/6;
-    const color=g.createLinearGradient(start,0,w,0);color.addColorStop(0,'#ff4fa3');color.addColorStop(0.5,'#ffd23f');color.addColorStop(1,'rgba(53,230,255,0)');
-    g.strokeStyle=color;g.lineWidth=3.5;g.shadowColor='#ff4fa3';g.shadowBlur=14;g.beginPath();
-    for(let i=trace.length-1;i>=0;i--){const px=start+(t-trace[i][0])*speed;if(px>w)break;g.lineTo(px,y0+trace[i][1]*scale);}
-    g.stroke();g.shadowBlur=0;
-  }
-  g.fillStyle='#6a5bd0';g.shadowColor='#8f7bff';g.shadowBlur=18;g.fillRect(cx-90,ceilingY-12,180,12);g.shadowBlur=0;
-  const upper=y-size/2;
-  drawSpring(g,cx,ceilingY,upper);
-  drawTrail(g,cx,y0,size);
-  const glow=g.createRadialGradient(cx-size*0.18,y-size*0.2,3,cx,y,size*0.62);
-  glow.addColorStop(0,'#fff');glow.addColorStop(0.3,holding?'#ffd23f':'#ff7ab9');glow.addColorStop(1,holding?'#b86a00':'#8a1560');
-  g.fillStyle=glow;g.shadowColor=holding?'#ffd23f':'#ff4fa3';g.shadowBlur=20+Math.min(30,Math.abs(v)*7);
-  g.beginPath();g.arc(cx,y,size/2,0,7);g.fill();g.shadowBlur=0;
-  g.fillStyle='#fff';g.font='700 15px "Space Grotesk","Segoe UI",sans-serif';g.textAlign='center';g.fillText(m().toFixed(1)+' kg',cx,y+size*0.22);g.textAlign='left';
-  if(showArrows){
-    drawArrow(g,cx-size/2-20,y,clamp(-k()*x*3,-130,130),'#35e6ff','force',true);
-    drawArrow(g,cx+size/2+20,y,clamp(v*30,-130,130),'#ffd23f','velocity',false);
-  }
-  sparks=sparks.filter(p=>p.life>0);
-  for(const p of sparks){p.dx+=p.vx*elapsed;p.dy+=p.vy*elapsed;p.life-=elapsed*1.4;g.globalAlpha=Math.max(0,p.life);g.fillStyle=p.color;g.beginPath();g.arc(cx+p.dx,y+p.dy,3,0,7);g.fill();}
-  g.globalAlpha=1;
-}
-function drawGraph(){
-  const {g,w,h}=prepare(graph),span=10;
-  const maxX=Math.max(0.5,...trace.map(p=>Math.abs(p[1])))*1.15;
-  g.strokeStyle='#463a88';g.lineWidth=1;g.beginPath();g.moveTo(36,h/2);g.lineTo(w,h/2);g.moveTo(36,0);g.lineTo(36,h);g.stroke();
-  g.font='11px "JetBrains Mono",Consolas,monospace';g.fillStyle='#aea6d9';
-  g.fillText((-maxX).toFixed(1),2,11);g.fillText('0',24,h/2+4);g.fillText('+'+maxX.toFixed(1),2,h-4);g.fillText('last 10 s',w-66,h/2-5);
-  const start=Math.max(0,t-span);
-  g.strokeStyle='#ff4fa3';g.lineWidth=2.5;g.shadowColor='#ff4fa3';g.shadowBlur=8;g.beginPath();
-  // Downwards is positive, the same direction as the motion on the stage
-  for(const [an,pos] of trace)g.lineTo(36+(an-start)/span*(w-36),h/2+pos/maxX*(h/2));
-  g.stroke();g.shadowBlur=0;
-}
-function drawPhase(){
-  const {g,w,h}=prepare(phaseCanvas);
-  const X=Math.max(0.5,...trace.map(p=>Math.abs(p[1])))*1.15,V=Math.max(1,...trace.map(p=>Math.abs(p[2])))*1.15;
-  g.strokeStyle='#463a88';g.lineWidth=1;g.beginPath();g.moveTo(0,h/2);g.lineTo(w,h/2);g.moveTo(w/2,0);g.lineTo(w/2,h);g.stroke();
-  g.font='11px "JetBrains Mono",Consolas,monospace';g.fillStyle='#aea6d9';g.fillText('position →',w-70,h/2-5);g.fillText('velocity ↑',w/2+6,11);
-  g.strokeStyle='#35e6ff';g.lineWidth=2;g.shadowColor='#35e6ff';g.shadowBlur=8;g.beginPath();
-  for(const p of trace)g.lineTo(w/2+p[1]/X*(w/2),h/2-p[2]/V*(h/2));
-  g.stroke();g.shadowBlur=0;
-  g.fillStyle='#ffd23f';g.beginPath();g.arc(w/2+x/X*(w/2),h/2-v/V*(h/2),5,0,7);g.fill();
-}
-function updateValues(){
-  $('dx').textContent=x.toFixed(2)+' m';$('dv').textContent=v.toFixed(2)+' m/s';
-  const omega2=k()/m()-(b()/(2*m()))**2;
-  $('tf').textContent=omega2>0?(2*Math.PI/Math.sqrt(omega2)).toFixed(3)+' s':'no oscillation';
-  $('to').textContent=measured?measured.toFixed(3)+' s':'—';
-  const kinetic=0.5*m()*v*v,elastic=0.5*k()*x*x,total=kinetic+elastic;
-  // Changing m or k adds or removes energy, so the reference never drops below the current total
-  E0=Math.max(E0,total,1e-9);
-  $('en').textContent=total.toFixed(2)+' J';
-  $('ek').style.width=kinetic/E0*100+'%';$('ep').style.width=elastic/E0*100+'%';$('el').style.width=(E0-total)/E0*100+'%';
-}
-function updateLabels(){$('mY').textContent=m().toFixed(1)+' kg';$('kY').textContent=k()+' N/m';$('bY').textContent=b().toFixed(2)+' kg/s';}
-
-// Mouse and touch
-const fingers=new Map();let pinch=0;
-const getPos=e=>{const r=stage.getBoundingClientRect();return {x:e.clientX-r.left-stage.clientLeft,y:e.clientY-r.top-stage.clientTop};};
-const dragTo=p=>{const h=stage.clientHeight;release(clamp((p.y-restY(h))/scale,-(restY(h)-130)/scale,(h-restY(h)-50)/scale));};
-const zoomBy=o=>scale=clamp(scale*o,40,400);
-let scrolling=null;
-// On a phone, one finger away from the mass scrolls the page; on the mass it drags it
-const nearMass=p=>{const w=stage.clientWidth,h=stage.clientHeight,size=40+Math.cbrt(m())*26;
-  return Math.hypot(p.x-centreX(w),p.y-(restY(h)+x*scale))<size*0.9+18;};
+function setD(){if(sources.length>=2){const dist=Math.hypot(sources[0].x-sources[1].x,sources[0].y-sources[1].y);$('d').value=Math.min(8,Math.max(1,dist));}}
+function zoomAt(px,py,o){const before=toWorld(px,py);view.s=clamp(view.s*o,14,140);const after=toWorld(px,py);view.cx+=before.x-after.x;view.cy+=before.y-after.y;}
+function moveObj(obj,wp){const lim=30;wp={x:clamp(wp.x,-lim,lim),y:clamp(wp.y,-lim,lim)};
+  if(obj==='probe'){probe.x=wp.x;probe.y=wp.y;}else{sources[obj].x=wp.x;sources[obj].y=wp.y;if(obj<2)setD();}moved=true;}
 stage.addEventListener('pointerdown',e=>{
-  stage.setPointerCapture(e.pointerId);fingers.set(e.pointerId,getPos(e));
-  if(fingers.size===2){holding=false;scrolling=null;const [p,q]=[...fingers.values()];pinch=Math.hypot(p.x-q.x,p.y-q.y);return;}
-  if(e.pointerType==='touch'&&!nearMass(getPos(e))){scrolling=e.clientY;return;}
-  holding=true;dragTo(getPos(e));
+  try{stage.setPointerCapture(e.pointerId);}catch(err){}const p=getPos(e);fingers.set(e.pointerId,p);
+  if(fingers.size===2){drag=null;scrolling=null;stage.classList.remove('drag');const [a,b]=[...fingers.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);return;}
+  const h=hit(p);
+  if(h!==null){drag={obj:h};selected=h;stage.classList.add('drag');return;}
+  if(e.pointerType==='touch'){scrolling=e.clientY;return;}
+  drag={pan:true,last:p};stage.classList.add('drag');
 });
 stage.addEventListener('pointermove',e=>{
-  if(!fingers.has(e.pointerId))return;
-  fingers.set(e.pointerId,getPos(e));
-  if(fingers.size===2){const [p,q]=[...fingers.values()],d=Math.hypot(p.x-q.x,p.y-q.y);if(pinch)zoomBy(d/pinch);pinch=d;}
+  if(!fingers.has(e.pointerId))return;const p=getPos(e);fingers.set(e.pointerId,p);
+  if(fingers.size===2){const [a,b]=[...fingers.values()],dist=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)zoomAt((a.x+b.x)/2,(a.y+b.y)/2,dist/pinch);pinch=dist;}
   else if(scrolling!==null){window.scrollBy(0,scrolling-e.clientY);scrolling=e.clientY;}
-  else if(holding)dragTo(getPos(e));
+  else if(drag&&drag.pan){view.cx-=(p.x-drag.last.x)/view.s;view.cy+=(p.y-drag.last.y)/view.s;drag.last=p;view.cx=clamp(view.cx,-30,30);view.cy=clamp(view.cy,-30,30);}
+  else if(drag)moveObj(drag.obj,toWorld(p.x,p.y));
 });
-const liftFinger=e=>{fingers.delete(e.pointerId);holding=false;pinch=0;scrolling=null;};
-stage.addEventListener('pointerup',e=>{if(holding){burst();playBoing();}liftFinger(e);});stage.addEventListener('pointercancel',liftFinger);
-// Plain scrolling moves the page; Ctrl + scroll (or a trackpad pinch) zooms
-stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoomBy(Math.exp(-e.deltaY*0.0015));},{passive:false});
-// Keyboard: arrows move the mass, releasing the key lets it go; Enter pulls and releases
+const lift=e=>{fingers.delete(e.pointerId);drag=null;pinch=0;scrolling=null;stage.classList.remove('drag');};
+stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);
+stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const p=getPos(e);zoomAt(p.x,p.y,Math.exp(-e.deltaY*0.0015));},{passive:false});
 stage.addEventListener('keydown',e=>{
-  if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const h=stage.clientHeight;holding=true;
-    release(clamp(x+(e.key==='ArrowDown'?0.1:-0.1),-(restY(h)-130)/scale,(h-restY(h)-50)/scale));}
-  else if(e.key==='Enter'||e.key===' '){e.preventDefault();$('pull').click();}
+  const step=0.25,dir={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,step],ArrowDown:[0,-step]}[e.key];
+  if(dir){e.preventDefault();const cur=selected==='probe'?probe:sources[selected]||probe;moveObj(sources[selected]?selected:'probe',{x:cur.x+dir[0],y:cur.y+dir[1]});}
+  else if(e.key==='Tab')return;
+  else if(e.key==='n'||e.key==='N'){selected=selected==='probe'?0:(selected+1>=sources.length?'probe':selected+1);}
 });
-stage.addEventListener('keyup',e=>{if((e.key==='ArrowUp'||e.key==='ArrowDown')&&holding){holding=false;burst();playBoing();}});
+// controls
+function toggle(id,get,set){$(id).onclick=()=>{set(!get());if($(id).hasAttribute('aria-pressed'))$(id).setAttribute('aria-pressed',get());};}
+toggle('pause',()=>paused,v=>{paused=v;$('pause').textContent=v?'Resume':'Pause';});
+toggle('slow',()=>slowMo,v=>slowMo=v);
+toggle('dist',()=>showDist,v=>showDist=v);
+$('mode').onclick=()=>setMode(mode==='int'?'waves':'int');
+function setMode(m){mode=m;$('mode').setAttribute('aria-pressed',m==='int');$('mode').textContent='View: '+(m==='int'?'Intensity':'Waves');}
+$('addsrc').onclick=()=>{if(sources.length>=4)return;const p=EXTRA[sources.length-2]||EXTRA[0];if(sources.length===1)sources.push({x:SRC_X,y:-dd()});else sources.push({x:p[0],y:p[1]});if(sources.length===2)sources[0]={x:SRC_X,y:dd()/2},sources[1]={x:SRC_X,y:-dd()/2};};
+$('remsrc').onclick=()=>{if(sources.length>1){sources.pop();if(selected!=='probe'&&selected>=sources.length)selected='probe';}};
+$('zin').onclick=()=>zoomAt(stage.clientWidth/2,stage.clientHeight/2,1.25);
+$('zout').onclick=()=>zoomAt(stage.clientWidth/2,stage.clientHeight/2,0.8);
+$('reset').onclick=()=>setSim({lam:1,f:1,d:4,ph:0,px:0,py:0,n:2,mode:'waves',noscroll:1});
+$('d').addEventListener('input',()=>{if(sources.length>=2){const a=sources[0],b=sources[1];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;let vx=a.x-b.x,vy=a.y-b.y;const L=Math.hypot(vx,vy)||1;if(L<1e-6){vx=0;vy=1;}else{vx/=L;vy/=L;}
+  sources[0]={x:mx+vx*dd()/2,y:my+vy*dd()/2};sources[1]={x:mx-vx*dd()/2,y:my-vy*dd()/2};}});
+function parseTry(s){const o={};s.split(';').forEach(p=>{const [k,v]=p.split('=');o[k]=isNaN(+v)?v:+v;});return o;}
+function setSim(o){
+  if('lam' in o)$('lam').value=o.lam;if('f' in o)$('f').value=o.f;if('ph' in o)$('ph').value=o.ph;
+  const n=o.n||2,d=('d' in o)?o.d:dd();$('d').value=d;
+  sources=layout(n,d);probe.x=('px' in o)?o.px:0;probe.y=('py' in o)?o.py:0;
+  setMode(o.mode==='int'?'int':'waves');paused=false;$('pause').setAttribute('aria-pressed','false');$('pause').textContent='Pause';
+  selected='probe';fitView();
+  if(!o.noscroll)stage.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+}
+document.querySelectorAll('.trybtn').forEach(b=>b.onclick=()=>setSim(parseTry(b.dataset.try)));
 
-for(const id of ['m','k','b'])$(id).addEventListener('input',()=>{updateLabels();resetMeasure();E0=0;});
-function toggle(id,al,ver){$(id).onclick=()=>{ver(!al());$(id).setAttribute('aria-pressed',al());};}
-$('pull').onclick=()=>{release(1);burst();playBoing();};
-toggle('sound',()=>soundOn,d=>soundOn=d);
-toggle('pause',()=>paused,d=>{paused=d;$('pause').textContent=d?'Resume':'Pause';});
-toggle('slow',()=>slowMo,d=>slowMo=d);
-toggle('arrows',()=>showArrows,d=>showArrows=d);
-toggle('wave',()=>showWave,d=>showWave=d);
-$('reset').onclick=()=>{$('m').value=1;$('k').value=20;$('b').value=0.2;scale=130;updateLabels();release(1);};
-$('zin').onclick=()=>zoomBy(1.25);
-$('zout').onclick=()=>zoomBy(0.8);
-
+// ---- main loop ----
 let last=performance.now();
 function loop(now){
-  const elapsed=Math.min(0.05,Math.max(0,(now-last)/1000));let span=elapsed*(slowMo?0.25:1);last=now;
-  if(!paused&&!holding){
-    while(span>0){const dt=Math.min(0.001,span);step(dt);span-=dt;}
-    trace.push([t,x,v]);
-    while(trace.length&&trace[0][0]<t-10)trace.shift();
-  }
-  drawStage(now,elapsed);drawGraph();drawPhase();updateValues();
+  const dt=Math.min(0.05,Math.max(0,(now-last)/1000))*(slowMo?0.25:1);last=now;
+  if(!paused)t+=dt;
+  drawStage();
+  const prof=screenProfile(),pred=predicted(),meas=measureSpacing(prof);
+  drawProbeGraph();drawScreenGraph(prof,pred);
+  const pi=probeInfo();updateValues(prof,pred,meas);updateTasks(pred,pi);
   requestAnimationFrame(loop);
 }
 
-// ---------- Lessons and quizzes ----------
+// ---- lessons and quizzes ----
+const KEYS='ABCD';
 const QUIZ={
 1:[
- {q:'A spring with k = 20 N/m is stretched 0.3 m. How big is the spring force?',
-  o:['6 N','66.7 N','0.015 N','20.3 N'],c:0,
-  e:['Right: F = k·x = 20 × 0.3 = 6 N.','This is 20 ÷ 0.3. Hooke\'s law multiplies: F = k·x.','This is 0.3 ÷ 20. The stiffer the spring and the bigger the stretch, the bigger the force, so multiply.','This adds k and x. They have different units (N/m and m), so they cannot be added; multiply them.'],
-  t:[1,20,0,0.3]},
- {q:'The mass is 0.5 m below equilibrium. Which way does the spring force point?',
-  o:['Down, away from equilibrium','Up, towards equilibrium','There is no force there','It depends on the mass'],c:1,
-  e:['The minus sign in F = −k·x means the force is opposite to the displacement. Below equilibrium the force points up.','Right: the force always points back to equilibrium. That is why the mass turns around.','The force is zero only exactly on the equilibrium line (x = 0). At 0.5 m it is k × 0.5.','Hooke\'s law has no m in it: the force depends only on k and x.'],
-  t:[1,20,0,0.5]},
- {q:'You pull the mass twice as far from equilibrium. What happens to the spring force?',
-  o:['It stays the same','It becomes four times bigger','It doubles','It halves'],c:2,
-  e:['A bigger stretch gives a bigger force: F = k·x grows with x.','Four times would need F ∝ x². Hooke\'s law is linear: F ∝ x. (The spring energy ½kx² is the one that becomes four times bigger.)','Right: F = k·x is a straight line, so twice the stretch gives twice the force.','A bigger stretch never gives a smaller force; the spring pulls harder.'],
-  t:[1,20,0,0.6]}
+ {q:'A wave has frequency 0.5 Hz and wavelength 2 m. How fast does it travel?',
+  o:['0.25 m/s','1 m/s','4 m/s','2.5 m/s'],c:1,
+  e:['This is f ÷ λ = 0.5 ÷ 2. The speed is the product f·λ.','Right: v = f·λ = 0.5 × 2 = 1 m/s.','This is λ ÷ f = 2 ÷ 0.5. Check the units: Hz × m = m/s, so the speed is a product.','This adds f and λ. They have different units (1/s and m), so they cannot be added.'],
+  t:'lam=2;f=0.5'},
+ {q:'The wave speed stays the same, but the frequency is halved. What happens to the wavelength?',
+  o:['It halves','It stays the same','It doubles','It becomes four times bigger'],c:2,
+  e:['If λ halved, v = f·λ would fall to a quarter of the old speed. At fixed speed a lower frequency means a longer wavelength.','λ = v/f depends on f. With the same v and half the f, λ cannot stay the same.','Right: λ = v/f. With v fixed and f halved, λ doubles.','Halving f doubles λ, it does not quadruple it. λ = v/f is proportional to 1/f.'],
+  t:'lam=2;f=0.5'},
+ {q:'At one point the displacement from wave A is +0.5 and from wave B is +0.3. What is the total displacement?',
+  o:['+0.15','+0.5','+0.2','+0.8'],c:3,
+  e:['This multiplies the two values. Waves add, they do not multiply.','Wave A does not "win". Both waves contribute, so the total is the sum.','This is A − B. Both displacements are positive, so they add.','Right: superposition means the displacements add, 0.5 + 0.3 = 0.8.'],
+  t:'n=2'}
 ],
 2:[
- {q:'With m = 1 kg and k = 20 N/m the period is 1.405 s. What is the period with a 4 kg mass?',
-  o:['5.62 s','2.81 s','1.405 s','0.70 s'],c:1,
-  e:['That is 4 × 1.405. But m is under a square root: T grows with √m, not with m.','Right: T = 2π√(m/k), and √4 = 2, so the period doubles: 2 × 1.405 = 2.81 s.','The mass is in the formula, so the period must change. A heavier mass is harder to speed up.','A heavier mass bounces more slowly, not faster.'],
-  t:[4,20,0,1]},
- {q:'Without damping, you pull the mass 1 m instead of 0.5 m. What happens to the period?',
-  o:['It becomes twice as long','It becomes shorter','It stays the same','It becomes four times as long'],c:2,
-  e:['The mass travels twice as far, but the force is also twice as big, so it moves twice as fast. The time stays the same.','A bigger pull gives a bigger force and higher speed, but also a longer path. The two effects cancel exactly.','Right: the amplitude does not appear in T = 2π√(m/k). Try both pulls and compare the measured period.','The amplitude is not in the formula at all, so it cannot make the period four times longer.'],
-  t:[1,20,0,0.5]},
- {q:'Which change makes the mass bounce faster (a shorter period)?',
-  o:['A stiffer spring (bigger k)','A heavier mass','Pulling it further','Taking it to the Moon'],c:0,
-  e:['Right: k is in the denominator of T = 2π√(m/k). Four times stiffer gives half the period.','A heavier mass gives a longer period, because m is in the numerator.','The amplitude does not change the period (question 2).','Gravity only moves the equilibrium point down or up. g is not in the formula, so the period is the same on the Moon.'],
-  t:[1,80,0,1]}
+ {q:'λ = 1 m. A point is 3 m from S1 and 5 m from S2 (sources in phase). What happens there?',
+  o:['Destructive: the waves cancel','Nothing moves, there is no wave','Constructive: the waves add up','It depends on the amplitude only'],c:2,
+  e:['Cancelling needs Δ = (m + ½)λ. Here Δ = 2 m = 2λ, a whole number of wavelengths.','Both waves reach the point. With Δ = 2λ they reinforce each other.','Right: Δ = 5 − 3 = 2 m = 2λ, a whole number of wavelengths, so crest meets crest.','The amplitude changes how big the result is, not whether it is constructive or destructive. That depends on Δ/λ.'],
+  t:'lam=1;d=4;ph=0;px=-3;py=2;n=2'},
+ {q:'λ = 1 m and the path difference is 2.5 m (sources in phase). What do you find?',
+  o:['Constructive: the waves add up','The wave is twice as big as one wave alone','The point oscillates at twice the frequency','Destructive: the waves (nearly) cancel'],c:3,
+  e:['Constructive needs a whole number of wavelengths. 2.5λ is a half-integer.','Doubling happens at Δ = mλ. At 2.5λ the waves are opposite.','Interference changes the amplitude, not the frequency. Every point oscillates at f.','Right: Δ = 2.5λ = (2 + ½)λ, so a crest meets a trough.'],
+  t:'lam=1;d=4;ph=0;px=-3;py=2.71;n=2'},
+ {q:'A point is on the centre line (equal distances, Δ = 0). The sources were in phase. Now S2 is delayed by half a period (180°). What happens at that point?',
+  o:['It stays constructive','It becomes destructive','The pattern disappears','It becomes twice as strong'],c:1,
+  e:['Equal distances give constructive interference only when the sources are in step. With 180° they are not.','Right: Δ = 0, but S2 is half a cycle behind, so a crest meets a trough.','The pattern does not vanish. Bright and dark lines swap places.','Constructive interference is the in-phase case. The 180° delay turns it round.'],
+  t:'lam=1;d=4;ph=180;px=0;py=0;n=2'}
 ],
 3:[
- {q:'With no damping (b = 0), what happens to the total energy?',
-  o:['It slowly goes down','It stays constant','It goes up and down with the motion','It is zero at equilibrium'],c:1,
-  e:['Energy is lost only when something pushes against the motion. With b = 0 nothing does.','Right: kinetic and spring energy trade places, but their sum stays the same.','The two parts go up and down, but in opposite directions, so the total does not change.','At equilibrium the spring energy is zero, but the mass is fastest, so all the energy is kinetic.'],
-  t:[1,20,0,1]},
- {q:'With damping, where does the "lost" energy go?',
-  o:['Back into the spring','It disappears','It turns into heat in the air and the spring','Into the mass, making it heavier'],c:2,
-  e:['If it went back into the spring the bounce would not get smaller.','Energy never disappears: it changes form.','Right: the damping force −b·v does negative work and turns b·v² joules per second into heat.','Energy does not change the mass in everyday physics.'],
-  t:[1,20,1,1]},
- {q:'m = 0.2 kg, k = 5 N/m and b = 3 kg/s. What does the mass do after you release it?',
-  o:['It oscillates forever','It oscillates with a slightly longer period','It returns to equilibrium without oscillating','It moves away from equilibrium'],c:2,
-  e:['With b = 3 the damping is strong, so the motion must die out.','That happens for small damping. Here b is bigger than the critical value 2√(k·m) = 2 kg/s.','Right: b = 3 is more than the critical damping 2√(5 × 0.2) = 2 kg/s, so k/m − (b/2m)² is negative and there is no oscillation.','Damping only takes energy away, so the mass can never move away from equilibrium on its own.'],
-  t:[0.2,5,3,1]}
+ {q:'λ = 1 m, d = 4 m and the screen is L = 12 m from the sources. How far apart are the bright fringes?',
+  o:['0.33 m','12 m','3 m','48 m'],c:2,
+  e:['This is d/(λ·L) = 4/12. The formula is λ·L/d.','This is just L. The spacing is λ·L/d.','Right: Δy = λ·L/d = 1 × 12 / 4 = 3 m (small-angle formula).','This is λ·L·d = 1 × 12 × 4. The distance d goes in the denominator.'],
+  t:'lam=1;d=4;ph=0;mode=int;n=2'},
+ {q:'You move the sources farther apart (bigger d) and keep λ and L. What happens to the fringes?',
+  o:['They stay where they are','They move farther apart','They disappear','They move closer together'],c:3,
+  e:['The spacing depends on d, so the fringes change.','That happens with a bigger λ or a bigger L. d is in the denominator.','They become finer, but they do not vanish.','Right: Δy = λ·L/d, so a bigger d gives a smaller spacing.'],
+  t:'lam=1;d=8;ph=0;mode=int;n=2'},
+ {q:'The sources are in phase. You make the phase difference 180°. What happens to the central fringe (on the centre line)?',
+  o:['It stays bright','It becomes twice as wide','It turns dark','It moves to the edge of the screen'],c:2,
+  e:['A bright centre needs the sources to be in step. A 180° delay breaks that.','The width of the fringes does not change. Only their positions shift by half a spacing.','Right: on the centre line Δ = 0, but with a 180° offset a crest meets a trough there. Bright and dark fringes swap.','The whole pattern shifts by half a fringe spacing, so the centre becomes dark. It does not go to the edge.'],
+  t:'lam=1;d=4;ph=180;mode=int;n=2'}
 ]};
-const KEYS='ABCD',done={1:false,2:false,3:false};
+const done={1:false,2:false,3:false},score={1:0,2:0,3:0};
 let lessonNow=1,Q={i:0,answers:[]};
-function setSim(mm,kk,bb,xx){
-  $('m').value=mm;$('k').value=kk;$('b').value=bb;updateLabels();E0=0;resetMeasure();
-  paused=false;$('pause').setAttribute('aria-pressed','false');$('pause').textContent='Pause';
-  release(xx);
-  stage.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
-}
-document.querySelectorAll('.trybtn').forEach(btn=>btn.onclick=()=>setSim(...btn.dataset.try.split(',').map(Number)));
+const unlocked=n=>n===1||done[n-1];
+function refreshTabs(){document.querySelectorAll('.tab').forEach(tb=>{const n=+tb.dataset.l;tb.setAttribute('aria-selected',n===lessonNow);tb.setAttribute('aria-disabled',!unlocked(n));tb.classList.toggle('done',done[n]);});}
 function showLesson(n,focus){
-  lessonNow=n;
-  document.querySelectorAll('.tab').forEach(t=>{const on=+t.dataset.l===n;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;t.classList.toggle('done',done[t.dataset.l]);});
+  if(!unlocked(n)){$('lockmsg').textContent='Finish the three questions of lesson '+(n-1)+' first.';return;}
+  $('lockmsg').textContent='';lessonNow=n;refreshTabs();
   document.querySelectorAll('.lesson').forEach(s=>s.hidden=s.id!=='lesson'+n);
-  Q={i:0,answers:[]};renderQuiz();
-  if(focus)$('tab'+n).focus();
+  Q={i:0,answers:[]};renderQuiz();if(focus)$('tab'+n).focus();
 }
-document.querySelectorAll('.tab').forEach(t=>{
-  t.onclick=()=>showLesson(+t.dataset.l);
-  t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showLesson((lessonNow+(e.key==='ArrowRight'?0:1))%3+1,true);}};
+document.querySelectorAll('.tab').forEach(tb=>{
+  tb.onclick=()=>showLesson(+tb.dataset.l);
+  tb.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showLesson((lessonNow+(e.key==='ArrowRight'?0:1))%3+1,true);}};
 });
 const box=()=>document.querySelector('#lesson'+lessonNow+' .quiz');
 function renderQuiz(){
@@ -525,10 +540,10 @@ function renderQuiz(){
   const dots='<div class="qdots">'+list.map((_,j)=>`<i class="${Q.answers[j]===undefined?(j===Q.i?'on':''):(Q.answers[j]===list[j].c?'ok':'no')}"></i>`).join('')+'</div>';
   if(Q.i>=list.length){
     const right=Q.answers.filter((a,j)=>a===list[j].c).length;
-    done[lessonNow]=true;document.querySelector(`#tab${lessonNow}`).classList.add('done');
-    prog.textContent='Results';
-    body.innerHTML=dots+`<p class="score">${right} / ${list.length}</p><p>${right===list.length?'All correct. You are ready for the next lesson.':'Read the explanation again for the ones you missed, or try them in the simulation.'}</p>`+
-      '<ul class="rlist">'+list.map((it,j)=>`<li><span class="${Q.answers[j]===it.c?'ok':'no'}">${Q.answers[j]===it.c?'✓':'✗'}</span><span>${it.q}</span></li>`).join('')+'</ul>'+
+    score[lessonNow]=right;done[lessonNow]=true;refreshTabs();prog.textContent='Results';
+    const total=done[1]&&done[2]&&done[3]?`<p class="note">All three lessons finished. Total score: <b>${score[1]+score[2]+score[3]} / 9</b>.</p>`:'';
+    body.innerHTML=dots+`<p class="score">${right} / ${list.length}</p><p>${right===list.length?'All correct.':'Read the explanations again for the ones you missed, or try them in the simulation.'}${lessonNow<3?' The next lesson is now open.':''}</p>`+
+      '<ul class="rlist">'+list.map((it,j)=>`<li><span class="${Q.answers[j]===it.c?'ok':'no'}">${Q.answers[j]===it.c?'✓':'✗'}</span><span>${it.q}</span></li>`).join('')+'</ul>'+total+
       `<div class="qbtns"><button id="qAgain">Try again</button>${lessonNow<3?'<button class="primary" id="qNext">Next lesson →</button>':''}</div>`;
     body.querySelector('#qAgain').onclick=()=>{Q={i:0,answers:[]};renderQuiz();body.querySelector('.opt').focus();};
     const nx=body.querySelector('#qNext');if(nx)nx.onclick=()=>{showLesson(lessonNow+1);$('lesson'+lessonNow).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});$('tab'+lessonNow).focus({preventScroll:true});};
@@ -544,17 +559,20 @@ function answer(j){
   const it=QUIZ[lessonNow][Q.i],body=box().querySelector('.qbody'),ok=j===it.c;
   Q.answers[Q.i]=j;
   body.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===it.c)b.classList.add('right');else if(k===j)b.classList.add('wrong');});
-  const dots=body.querySelectorAll('.qdots i');dots[Q.i].className=ok?'ok':'no';
-  const fb=body.querySelector('.fb');const last=Q.i===QUIZ[lessonNow].length-1;
+  body.querySelectorAll('.qdots i')[Q.i].className=ok?'ok':'no';
+  const fb=body.querySelector('.fb'),last=Q.i===QUIZ[lessonNow].length-1;
   fb.innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Correct!':'Not quite.'}</p><p>${it.e[j]}</p>`+
     (ok?'':`<div class="corr"><b>Correct answer: ${KEYS[it.c]} · ${it.o[it.c]}</b><br>${it.e[it.c]}</div>`)+
     `<div class="qbtns"><button id="qTry">Try it in the simulation</button><button class="primary" id="qGo">${last?'See results':'Next question'}</button></div>`;
-  fb.querySelector('#qTry').onclick=()=>setSim(...it.t);
+  fb.querySelector('#qTry').onclick=()=>setSim(parseTry(it.t));
   fb.querySelector('#qGo').onclick=()=>{Q.i++;renderQuiz();const f=box().querySelector('.opt,#qAgain');if(f)f.focus();};
   fb.focus({preventScroll:true});
 }
-renderQuiz();
-updateLabels();requestAnimationFrame(loop);
+['lam','f','ph'].forEach(id=>$(id).addEventListener('input',()=>{}));
+setSim({n:2,noscroll:1});
+renderQuiz();refreshTabs();
+requestAnimationFrame(loop);
+addEventListener('resize',()=>{if(!moved)fitView();});
 </script>
 </body>
 </html>
