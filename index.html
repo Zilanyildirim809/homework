@@ -44,4 +44,614 @@ body{
   position:sticky;top:0;z-index:30;
   backdrop-filter:blur(14px);
   background:rgba(6,9,17,.82);
-  border-bottom:
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;padding:12px 20px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg, rgba(56,189,248,.22), rgba(245,158,11,.22));
+  border:1px solid rgba(56,189,248,.4);
+  font:600 14px var(--font-mono);color:var(--cyan);
+}
+.brand-title{font:700 16px/1.1 var(--font-sans);letter-spacing:-.02em}
+.brand-sub{font:400 11.5px/1.2 var(--font-mono);color:var(--muted)}
+
+.nav-pills{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pill-tab{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:7px 13px;border-radius:9px;
+  background:var(--panel);border:1px solid var(--border);
+  color:var(--muted);font:500 13px/1 var(--font-sans);cursor:pointer;
+  transition:all .16s ease;
+}
+.pill-tab:hover:not([aria-disabled="true"]){border-color:var(--border-hi);color:var(--text)}
+.pill-tab .num{
+  padding:2px 6px;border-radius:5px;
+  background:var(--panel-2);font:600 11px var(--font-mono);color:var(--cyan);
+}
+.pill-tab[aria-selected="true"]{
+  background:rgba(56,189,248,.14);border-color:var(--cyan);color:var(--text);
+  box-shadow:0 0 20px rgba(56,189,248,.12);
+}
+.pill-tab[aria-selected="true"] .num{background:var(--cyan);color:#041019}
+.pill-tab.done .num{background:var(--emerald);color:#041b11}
+.pill-tab.done .num::after{content:"✓"}
+.pill-tab.done .num span{display:none}
+.pill-tab[aria-disabled="true"]{opacity:.42;cursor:not-allowed}
+
+/* Main Container */
+.shell{max-width:1280px;margin:0 auto;padding:20px 20px 48px}
+.hero-strip{
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;
+  margin-bottom:14px;
+}
+.hero-strip h1{margin:0;font:700 clamp(1.5rem,3vw,2.15rem)/1.15 var(--font-sans);letter-spacing:-.025em}
+.hero-strip h1 span{
+  background:linear-gradient(90deg, var(--cyan), var(--amber));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-hint{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.hero-hint kbd{
+  padding:1px 6px;border-radius:5px;border:1px solid var(--border);
+  background:var(--panel-2);font:500 11.5px var(--font-mono);color:var(--text);
+}
+#lockmsg{min-height:1.25em;margin:0 0 10px;font:500 13px var(--font-sans);color:var(--coral)}
+
+/* Workbench Grid */
+.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:18px;align-items:stretch}
+.card{
+  background:linear-gradient(180deg, rgba(21,32,54,.72), rgba(16,24,41,.92));
+  border:1px solid var(--border);
+  border-radius:16px;padding:16px;
+  box-shadow:0 12px 32px rgba(2,6,14,.45);
+}
+
+/* Stage Wrapper & HUD */
+.stage-frame{
+  position:relative;border-radius:16px;overflow:hidden;
+  border:1px solid var(--border);background:#05080f;
+  box-shadow:0 16px 40px rgba(0,0,0,.55);
+  min-height:630px;display:flex;
+}
+#stage{width:100%;height:100%;min-height:630px;display:block;touch-action:none;cursor:grab}
+#stage.drag{cursor:grabbing}
+.hud-top{
+  position:absolute;top:12px;left:12px;right:12px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  pointer-events:none;
+}
+.hud-chip{
+  padding:5px 10px;border-radius:8px;
+  background:rgba(6,9,17,.78);backdrop-filter:blur(8px);
+  border:1px solid var(--border);
+  font:500 11.5px var(--font-mono);color:var(--muted);
+}
+.hud-chip strong{color:var(--cyan);font-weight:600}
+.hud-chip .live-dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--emerald);margin-right:6px;box-shadow:0 0 8px var(--emerald);
+}
+
+/* Inspector Sidebar */
+.inspector{display:grid;gap:16px;align-content:start}
+.card-title{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--border);
+}
+.card-title h2{margin:0;font:700 14.5px/1.2 var(--font-sans);letter-spacing:.01em;text-transform:uppercase;color:var(--text)}
+.badge-pill{
+  font:600 10.5px/1 var(--font-mono);letter-spacing:.06em;
+  padding:4px 8px;border-radius:6px;
+  background:rgba(56,189,248,.12);color:var(--cyan);border:1px solid rgba(56,189,248,.25);
+}
+
+/* Quick Presets */
+.quick-presets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:14px}
+.qp-btn{
+  padding:7px 9px;border-radius:8px;border:1px solid var(--border);
+  background:var(--bg-elev);color:var(--muted);
+  font:500 12px/1.2 var(--font-sans);text-align:left;cursor:pointer;
+  transition:all .15s;
+}
+.qp-btn:hover{border-color:var(--cyan);color:var(--text);background:var(--panel-2)}
+.qp-btn span{display:block;font:400 10.5px var(--font-mono);color:var(--dim);margin-top:2px}
+
+/* Sliders */
+.slider-group{display:grid;gap:11px}
+.slider-row label{
+  display:flex;justify-content:space-between;align-items:center;
+  font:500 13px var(--font-sans);color:var(--text);margin-bottom:5px;
+}
+.slider-row output{
+  padding:2px 7px;border-radius:5px;background:var(--bg-elev);border:1px solid var(--border);
+  font:600 12.5px var(--font-mono);color:var(--amber);
+}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;
+  border-radius:999px;background:var(--panel-2);outline:none;cursor:pointer;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
+  background:var(--cyan);border:2px solid var(--bg);box-shadow:0 0 10px rgba(56,189,248,.5);
+  cursor:pointer;
+}
+
+/* Control Grid */
+.ctrl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
+.ctrl-btn{
+  padding:8px 8px;border-radius:8px;border:1px solid var(--border);
+  background:var(--panel-2);color:var(--text);
+  font:500 12.5px/1.2 var(--font-sans);cursor:pointer;transition:all .15s;
+}
+.ctrl-btn:hover{border-color:var(--border-hi);background:#1c2b47}
+.ctrl-btn[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#140c02;font-weight:700}
+
+/* Telemetry Readout */
+.regime-banner{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:9px 12px;border-radius:10px;margin-bottom:10px;
+  background:var(--bg-elev);border:1px solid var(--border);
+}
+.regime-banner span{font:500 12.5px var(--font-sans);color:var(--muted)}
+.regime-tag{
+  padding:3px 9px;border-radius:999px;font:600 11.5px var(--font-mono);text-transform:uppercase;
+  background:rgba(148,163,184,.14);color:var(--text);
+}
+.regime-tag.con{background:rgba(16,185,129,.18);color:var(--emerald);border:1px solid rgba(16,185,129,.35)}
+.regime-tag.des{background:rgba(251,113,133,.18);color:var(--coral);border:1px solid rgba(251,113,133,.35)}
+
+.metrics{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0}
+.metrics dt{color:var(--muted);font-size:13px}
+.metrics dd{margin:0;text-align:right;font:500 13px var(--font-mono);color:var(--text)}
+.metrics .sep{grid-column:1/-1;height:1px;background:var(--border);margin:3px 0}
+
+/* Oscilloscope Row */
+.scopes-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin-top:18px}
+.scope-canvas{width:100%;height:195px;display:block;border-radius:10px;background:#070b14;border:1px solid var(--border)}
+.scope-legend{margin:9px 0 0;font-size:12.5px;color:var(--muted)}
+
+/* Lesson & Quiz Split */
+.module-wrap{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(320px,1fr);gap:18px;margin-top:20px}
+.module-wrap[hidden]{display:none}
+.article .kicker{font:600 11.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+.article h2{margin:4px 0 6px;font:700 1.45rem/1.2 var(--font-sans)}
+.article .lead{color:var(--muted);font-size:15px;margin:0 0 12px}
+.article h3{margin:18px 0 6px;font:700 15px var(--font-sans);color:var(--cyan)}
+.article p{margin:6px 0}
+.eq-card{
+  margin:10px 0;padding:11px 14px;border-radius:10px;
+  background:var(--bg-elev);border-left:3px solid var(--cyan);
+  font:500 1.15rem/1.5 var(--font-mono);color:var(--text);
+}
+.mono-hi{font:500 13px var(--mono);color:var(--amber)}
+.steps{margin:6px 0;padding-left:20px}.steps li{margin:5px 0}
+.example-box{
+  margin:10px 0;padding:12px 14px;border-radius:10px;
+  background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.25);
+}
+.example-box strong{color:var(--emerald)}
+.try-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.try-btn{
+  padding:6px 12px;border-radius:8px;border:1px solid rgba(56,189,248,.4);
+  background:rgba(56,189,248,.09);color:var(--cyan);font:500 12.5px var(--font-sans);cursor:pointer;
+}
+.try-btn:hover{background:rgba(56,189,248,.18)}
+
+.lab-task{
+  display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:12px 14px;
+  border-radius:10px;border:1px dashed var(--border-hi);background:var(--bg-elev);
+}
+.lab-task .check{
+  flex:0 0 22px;height:22px;border-radius:50%;border:2px solid var(--dim);
+  display:grid;place-items:center;font-size:12px;color:transparent;margin-top:1px;
+}
+.lab-task.done{border-style:solid;border-color:var(--emerald);background:rgba(16,185,129,.09)}
+.lab-task.done .check{border-color:var(--emerald);background:var(--emerald);color:#041f14}
+.lab-task b{color:var(--amber)}
+
+.tag-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.tag-list li{font-size:12px;color:var(--muted);background:var(--bg-elev);border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+
+/* Quiz Panel */
+.quiz-panel{align-self:start;position:sticky;top:74px}
+.q-progress{font:500 12px var(--font-mono);color:var(--muted)}
+.q-track{display:flex;gap:6px;margin:8px 0 14px}
+.q-track i{flex:1;height:4px;border-radius:4px;background:var(--panel-2)}
+.q-track i.cur{background:var(--cyan)}
+.q-track i.ok{background:var(--emerald)}
+.q-track i.no{background:var(--coral)}
+.q-question{margin:0 0 12px;font:600 15px/1.45 var(--font-sans)}
+.opt-list{display:grid;gap:8px}
+.opt-btn{
+  display:flex;align-items:center;gap:10px;text-align:left;
+  padding:10px 12px;border-radius:9px;border:1px solid var(--border);
+  background:var(--bg-elev);color:var(--text);font:400 13.5px/1.35 var(--font-sans);cursor:pointer;
+}
+.opt-btn:hover:not(:disabled){border-color:var(--cyan)}
+.opt-btn .k{
+  flex:0 0 24px;height:24px;border-radius:6px;display:grid;place-items:center;
+  background:var(--panel-2);font:600 12px var(--font-mono);color:var(--cyan);
+}
+.opt-btn:disabled{opacity:.58;cursor:default}
+.opt-btn.ok{opacity:1;border-color:var(--emerald);background:rgba(16,185,129,.12)}
+.opt-btn.ok .k{background:var(--emerald);color:#041f14}
+.opt-btn.no{opacity:1;border-color:var(--coral);background:rgba(251,113,133,.13)}
+.opt-btn.no .k{background:var(--coral);color:#26070c}
+
+.fb-box{margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--bg-elev);border:1px solid var(--border)}
+.fb-box:empty{display:none}
+.fb-box .verdict{margin:0 0 4px;font:700 14px var(--font-sans)}
+.fb-box .verdict.ok{color:var(--emerald)}
+.fb-box .verdict.no{color:var(--coral)}
+.fb-box .fix{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.fb-box .fix strong{color:var(--emerald)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn-row button{
+  padding:8px 13px;border-radius:8px;border:1px solid var(--border);
+  background:var(--panel-2);color:var(--text);font:500 13px var(--font-sans);cursor:pointer;
+}
+.btn-row .primary{background:var(--cyan);border-color:var(--cyan);color:#041019;font-weight:700}
+.score-num{font:700 2rem var(--font-mono);color:var(--amber);margin:4px 0}
+.res-list{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.res-list li{display:flex;gap:8px;font-size:13px}
+.res-list .ok{color:var(--emerald)}.res-list .no{color:var(--coral)}
+
+/* Footer Cards */
+.bottom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin-top:20px}
+.bottom-grid ul{margin:6px 0 0;padding-left:18px}
+.bottom-grid li{margin:4px 0}
+.bottom-grid a{color:var(--cyan)}
+.note-sm{font-size:12.5px;color:var(--muted)}
+
+@media(max-width:920px){
+  .workspace,.module-wrap{grid-template-columns:minmax(0,1fr)}
+  .stage-frame,#stage{min-height:460px;height:460px}
+  .quiz-panel{position:static}
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">Ψ(r)</div>
+      <div>
+        <div class="brand-title">WaveLab Studio</div>
+        <div class="brand-sub">2D Superposition &amp; Phasor Interference Engine</div>
+      </div>
+    </div>
+    <nav class="nav-pills" role="tablist" aria-label="Curriculum modules">
+      <button class="pill-tab" role="tab" id="tab1" aria-controls="lesson1" aria-selected="true" data-l="1"><span class="num"><span>01</span></span>Wave Kinematics</button>
+      <button class="pill-tab" role="tab" id="tab2" aria-controls="lesson2" aria-selected="false" aria-disabled="true" data-l="2"><span class="num"><span>02</span></span>Phase &amp; Path</button>
+      <button class="pill-tab" role="tab" id="tab3" aria-controls="lesson3" aria-selected="false" aria-disabled="true" data-l="3"><span class="num"><span>03</span></span>Double-Source Fringes</button>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="hero-strip">
+    <div>
+      <h1>Ripple Tank &amp; <span>Interference Simulator</span></h1>
+      <p class="hero-hint">Drag <strong>S1</strong>, <strong>S2</strong>, or probe <strong>P</strong> directly on the tank. Use <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> to fine-tune position, <kbd>N</kbd> to cycle selection, or <kbd>Ctrl</kbd>+Scroll to zoom.</p>
+    </div>
+  </div>
+  <p id="lockmsg" aria-live="polite"></p>
+
+  <div class="workspace">
+    <div class="stage-frame">
+      <canvas id="stage" tabindex="0" role="img" aria-label="Interactive ripple tank canvas with wave sources S1 and S2 and movable probe P"></canvas>
+      <div class="hud-top">
+        <div class="hud-chip"><span class="live-dot"></span>ANALYTIC FIELD · 60 FPS</div>
+        <div class="hud-chip" id="cursorHud">Cursor: <strong>x = 0.00 m, y = 0.00 m</strong> · u = 0.00</div>
+      </div>
+    </div>
+
+    <aside class="inspector">
+      <section class="card">
+        <div class="card-title">
+          <h2>Signal Generator</h2>
+          <span class="badge-pill">PRESETS &amp; CONTROLS</span>
+        </div>
+
+        <div class="quick-presets">
+          <button class="qp-btn" data-try="lam=1;f=1;d=4;ph=0;px=0;py=0;n=2;mode=waves">Standard Pair<span>λ=1m · d=4m · Δφ=0°</span></button>
+          <button class="qp-btn" data-try="lam=1;f=1;d=4;ph=180;px=0;py=0;n=2;mode=int">Anti-Phase Null<span>Δφ=180° · Intensity</span></button>
+          <button class="qp-btn" data-try="lam=0.75;f=1.3;d=6.5;ph=0;px=0;py=0;n=2;mode=int">High-Density Fringes<span>λ=0.75m · d=6.5m</span></button>
+          <button class="qp-btn" data-try="lam=1.1;f=1;d=4;ph=0;px=0;py=0;n=4;mode=int">4-Source Array<span>Multi-emitter lattice</span></button>
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-row">
+            <label for="lam">Wavelength (λ) <output id="lamY"></output></label>
+            <input id="lam" type="range" min="0.5" max="3" step="0.05" value="1">
+          </div>
+          <div class="slider-row">
+            <label for="f">Frequency (f) <output id="fY"></output></label>
+            <input id="f" type="range" min="0.2" max="2" step="0.05" value="1">
+          </div>
+          <div class="slider-row">
+            <label for="d">Emitter Separation (d) <output id="dY"></output></label>
+            <input id="d" type="range" min="1" max="8" step="0.1" value="4">
+          </div>
+          <div class="slider-row">
+            <label for="ph">S2 Phase Offset (φ) <output id="phY"></output></label>
+            <input id="ph" type="range" min="0" max="360" step="5" value="0">
+          </div>
+        </div>
+
+        <div class="ctrl-grid">
+          <button class="ctrl-btn" id="mode" aria-pressed="false">View: Waves</button>
+          <button class="ctrl-btn" id="pause" aria-pressed="false">Pause</button>
+          <button class="ctrl-btn" id="slow" aria-pressed="false">0.25× Speed</button>
+          <button class="ctrl-btn" id="dist" aria-pressed="true">Rays: On</button>
+          <button class="ctrl-btn" id="addsrc">+ Emitter</button>
+          <button class="ctrl-btn" id="remsrc">− Emitter</button>
+          <button class="ctrl-btn" id="zin">Zoom +</button>
+          <button class="ctrl-btn" id="zout">Zoom −</button>
+          <button class="ctrl-btn" id="reset">Reset All</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <h2>Probe P Telemetry</h2>
+          <span class="badge-pill">REAL-TIME</span>
+        </div>
+
+        <div class="regime-banner">
+          <span>Interference State</span>
+          <strong class="regime-tag" id="vdBadge">Constructive</strong>
+        </div>
+
+        <dl class="metrics">
+          <dt>Phase velocity v = f·λ</dt><dd id="vv"></dd>
+          <dt>Oscillation period T = 1/f</dt><dd id="tt"></dd>
+          <div class="sep"></div>
+          <dt>Path length r₁ (P → S1)</dt><dd id="r1"></dd>
+          <dt>Path length r₂ (P → S2)</dt><dd id="r2"></dd>
+          <dt>Path difference Δ = |r₁ − r₂|</dt><dd id="dl"></dd>
+          <dt>Wavelength ratio Δ / λ</dt><dd id="dll"></dd>
+          <dt>Relative phase at P</dt><dd id="pd"></dd>
+          <dt>Normalized amplitude</dt><dd id="am"></dd>
+          <div class="sep"></div>
+          <dt>Analytic fringe spacing λL/d</dt><dd id="sf"></dd>
+          <dt>Measured peak spacing</dt><dd id="sm"></dd>
+        </dl>
+      </section>
+    </aside>
+  </div>
+
+  <div class="scopes-row">
+    <section class="card">
+      <div class="card-title">
+        <h2>Oscilloscope Trace at Probe P</h2>
+        <span class="badge-pill">10 s BUFFER</span>
+      </div>
+      <canvas id="probeGraph" class="scope-canvas" role="img" aria-label="Time domain waveform at probe P showing S1, S2, and superposed sum"></canvas>
+      <p class="scope-legend"><span style="color:var(--cyan)">● S1 component</span> &nbsp;·&nbsp; <span style="color:var(--coral)">● S2 component</span> &nbsp;·&nbsp; <span style="color:var(--amber)">● Net displacement u(P,t)</span></p>
+    </section>
+
+    <section class="card">
+      <div class="card-title">
+        <h2>Detector Screen Intensity Profile</h2>
+        <span class="badge-pill">PLANE x = +6 m</span>
+      </div>
+      <canvas id="screenGraph" class="scope-canvas" role="img" aria-label="Spatial intensity profile along vertical screen at x = +6 m"></canvas>
+      <p class="scope-legend">Time-averaged intensity <span class="mono-hi">I(y)</span> along the dashed detector line. Emerald ticks indicate exact <span class="mono-hi">Δ = m·λ</span> constructive orders.</p>
+    </section>
+  </div>
+
+  <!-- Module 1 -->
+  <section class="module-wrap" id="lesson1" role="tabpanel" aria-labelledby="tab1">
+    <article class="card article">
+      <div class="kicker">Module 01 of 03</div>
+      <h2>Traveling Waves &amp; Linear Superposition</h2>
+      <p class="lead">A surface wave propagates energy and phase across the medium while each fluid element oscillates locally around its rest position.</p>
+      <div class="eq-card">v = f · λ &nbsp;&nbsp;|&nbsp;&nbsp; T = 1 / f</div>
+      <p><span class="mono-hi">λ</span> (wavelength, m) measures crest-to-crest spacing, <span class="mono-hi">f</span> (frequency, Hz) counts cycles per second, and <span class="mono-hi">v</span> (m/s) is the phase propagation speed.</p>
+      <h3>Kinematic Derivation</h3>
+      <p>In one oscillation period <span class="mono-hi">T = 1/f</span>, a wavefront advances by exactly one wavelength <span class="mono-hi">λ</span>, giving <span class="mono-hi">v = λ / T = f·λ</span>.</p>
+      <h3>2D Geometric Attenuation</h3>
+      <p>Because circular wavefronts expand along circles of circumference <span class="mono-hi">2πr</span>, energy density drops as <span class="mono-hi">1/r</span> and amplitude decays as <span class="mono-hi">1/√r</span>. The engine uses <span class="mono-hi">1/√(1 + r/6)</span> to prevent singularities at <span class="mono-hi">r = 0</span>.</p>
+      <h3>Superposition Principle</h3>
+      <p>In a linear medium, overlapping disturbances add algebraically: <span class="mono-hi">u(x,y,t) = u₁ + u₂ + …</span> without altering one another after crossing.</p>
+      <div class="example-box"><strong>Worked Example:</strong> With <span class="mono-hi">f = 0.5 Hz</span> and <span class="mono-hi">λ = 2 m</span>, we obtain <span class="mono-hi">T = 2.00 s</span> and <span class="mono-hi">v = 1.00 m/s</span>. If Wave 1 yields <span class="mono-hi">+0.5</span> and Wave 2 yields <span class="mono-hi">+0.3</span>, net displacement is <span class="mono-hi">+0.8</span>.</div>
+      <div class="try-strip">
+        <button class="try-btn" data-try="lam=2;f=0.5">Load λ = 2 m, f = 0.5 Hz</button>
+        <button class="try-btn" data-try="n=1">Isolate single source</button>
+      </div>
+      <div class="lab-task" id="task1"><span class="check">✓</span><span><b>Lab Objective 01:</b> Adjust frequency and wavelength sliders until phase velocity <b>v = 0.50 m/s</b>.</span></div>
+      <h3>Model Assumptions</h3>
+      <ul class="tag-list"><li>2D isotropic surface waves</li><li>Small-amplitude linearity</li><li>Dispersion-free speed</li><li>Absorbing open boundaries</li></ul>
+    </article>
+    <aside class="card quiz-panel" aria-labelledby="qt1">
+      <div class="card-title"><h2 id="qt1">Verification Quiz</h2><span class="q-progress"></span></div>
+      <div class="qbody"></div>
+    </aside>
+  </section>
+
+  <!-- Module 2 -->
+  <section class="module-wrap" id="lesson2" role="tabpanel" aria-labelledby="tab2" hidden>
+    <article class="card article">
+      <div class="kicker">Module 02 of 03</div>
+      <h2>Path Difference &amp; Phase Interference</h2>
+      <p class="lead">Whether two coherent waves reinforce or cancel at point P is governed by the difference in optical/acoustic path length from each emitter.</p>
+      <div class="eq-card">Δ = m·λ → Constructive<br>Δ = (m + ½)·λ → Destructive</div>
+      <p>Path difference is <span class="mono-hi">Δ = |r₁ − r₂|</span> with integer order <span class="mono-hi">m = 0, 1, 2, …</span> when emitters oscillate in phase.</p>
+      <h3>Phasor Derivation</h3>
+      <ol class="steps">
+        <li>Traveling distance <span class="mono-hi">rᵢ</span> accumulates spatial phase <span class="mono-hi">2πrᵢ/λ</span>.</li>
+        <li>Total phase offset at P is <span class="mono-hi">δ = 2π(r₂ − r₁)/λ + φ</span>.</li>
+        <li>When <span class="mono-hi">δ = 2πm</span>, crests align with crests (constructive maxima).</li>
+        <li>When <span class="mono-hi">δ = 2π(m + ½)</span>, crests meet troughs (destructive nodal lines).</li>
+      </ol>
+      <div class="example-box"><strong>Worked Example:</strong> For <span class="mono-hi">λ = 1 m</span>, distances <span class="mono-hi">3 m</span> and <span class="mono-hi">5 m</span> give <span class="mono-hi">Δ = 2 m = 2λ</span> (constructive). Moving P so <span class="mono-hi">Δ = 2.5 m</span> yields destructive cancellation. A <span class="mono-hi">180°</span> source lag inverts bright and dark loci.</div>
+      <div class="try-strip">
+        <button class="try-btn" data-try="lam=1;d=4;ph=0;px=-3;py=2;n=2">Set Δ = 2λ (Constructive)</button>
+        <button class="try-btn" data-try="lam=1;d=4;ph=0;px=-3;py=2.71;n=2">Set Δ = 2.5λ (Destructive)</button>
+        <button class="try-btn" data-try="lam=1;d=4;ph=180;px=0;py=0;n=2">Set 180° phase lag</button>
+      </div>
+      <div class="lab-task" id="task2"><span class="check">✓</span><span><b>Lab Objective 02:</b> Drag probe <b>P</b> onto a nodal curve until telemetry reads <b>Destructive</b>.</span></div>
+      <h3>Model Assumptions</h3>
+      <ul class="tag-list"><li>Coherent monochromatic sources</li><li>Fixed phase offset φ</li><li>Linear superposition</li></ul>
+    </article>
+    <aside class="card quiz-panel" aria-labelledby="qt2">
+      <div class="card-title"><h2 id="qt2">Verification Quiz</h2><span class="q-progress"></span></div>
+      <div class="qbody"></div>
+    </aside>
+  </section>
+
+  <!-- Module 3 -->
+  <section class="module-wrap" id="lesson3" role="tabpanel" aria-labelledby="tab3" hidden>
+    <article class="card article">
+      <div class="kicker">Module 03 of 03</div>
+      <h2>Two-Source Interference Pattern</h2>
+      <p class="lead">Two separated coherent sources generate stationary hyperbolic nodal and antinodal curves—analogous to Young’s double-slit experiment.</p>
+      <div class="eq-card">Δy = λ · L / d</div>
+      <p>Along a detector plane at distance <span class="mono-hi">L</span> from sources spaced by <span class="mono-hi">d</span>, adjacent intensity peaks are separated by <span class="mono-hi">Δy</span> in the paraxial regime.</p>
+      <h3>Far-Field Geometry</h3>
+      <ol class="steps">
+        <li>For <span class="mono-hi">L ≫ d</span>, rays to height <span class="mono-hi">y</span> are nearly parallel with <span class="mono-hi">Δ ≈ d sin θ</span>.</li>
+        <li>Using <span class="mono-hi">sin θ ≈ tan θ = y/L</span> yields <span class="mono-hi">Δ ≈ dy/L</span>.</li>
+        <li>Constructive condition <span class="mono-hi">Δ = mλ</span> gives peak positions <span class="mono-hi">yₘ = mλL/d</span>, hence <span class="mono-hi">Δy = λL/d</span>.</li>
+      </ol>
+      <div class="example-box"><strong>Worked Example:</strong> With <span class="mono-hi">λ = 1 m</span>, <span class="mono-hi">d = 4 m</span>, and <span class="mono-hi">L = 12 m</span>, <span class="mono-hi">Δy = 3.00 m</span>. Doubling <span class="mono-hi">d</span> to <span class="mono-hi">8 m</span> halves fringe spacing to <span class="mono-hi">1.50 m</span>.</div>
+      <div class="try-strip">
+        <button class="try-btn" data-try="lam=1;d=4;ph=0;mode=int;n=2">Intensity: d = 4 m</button>
+        <button class="try-btn" data-try="lam=1;d=8;ph=0;mode=int;n=2">Intensity: d = 8 m</button>
+        <button class="try-btn" data-try="lam=1;d=4;ph=180;mode=int;n=2">Intensity: φ = 180°</button>
+      </div>
+      <div class="lab-task" id="task3"><span class="check">✓</span><span><b>Lab Objective 03:</b> Tune <b>λ</b> and <b>d</b> so the analytic fringe spacing sits between <b>1.80 m</b> and <b>2.20 m</b>.</span></div>
+      <h3>Model Assumptions</h3>
+      <ul class="tag-list"><li>Far-field L ≫ d</li><li>Symmetric vertical pair</li><li>Paraxial small-angle limit</li></ul>
+    </article>
+    <aside class="card quiz-panel" aria-labelledby="qt3">
+      <div class="card-title"><h2 id="qt3">Verification Quiz</h2><span class="q-progress"></span></div>
+      <div class="qbody"></div>
+    </aside>
+  </section>
+
+  <div class="bottom-grid">
+    <section class="card">
+      <div class="card-title"><h2>Numerical &amp; Physical Model</h2><span class="badge-pill">SPECIFICATION</span></div>
+      <ul>
+        <li>Closed-form superposition of cylindrical harmonics: <span class="mono-hi">a(r)·sin(2πr/λ − 2πft + φ)</span> where <span class="mono-hi">a(r) = 1/√(1 + r/6)</span>.</li>
+        <li>Exact spatial evaluation at every pixel avoids finite-difference grid dispersion and boundary reflection artifacts.</li>
+        <li>Intensity view renders normalized time-averaged irradiance <span class="mono-hi">(A / Σaᵢ)^1.6</span> so far-field nodal curves stay sharp.</li>
+        <li>Spatial units in meters (m), temporal units in seconds (s); detector plane fixed at <span class="mono-hi">x = +6.0 m</span>.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <div class="card-title"><h2>Academic References</h2><span class="badge-pill">OPENSTAX</span></div>
+      <ul>
+        <li><a href="https://openstax.org/books/university-physics-volume-1/pages/16-1-traveling-waves" target="_blank" rel="noopener">OpenStax University Physics Vol. 1 — §16.1 Traveling Waves</a></li>
+        <li><a href="https://openstax.org/books/university-physics-volume-1/pages/16-5-interference-of-waves" target="_blank" rel="noopener">OpenStax University Physics Vol. 1 — §16.5 Interference of Waves</a></li>
+        <li><a href="https://openstax.org/books/university-physics-volume-3/pages/3-1-youngs-double-slit-interference" target="_blank" rel="noopener">OpenStax University Physics Vol. 3 — §3.1 Young's Double-Slit Interference</a></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const stage=$('stage'),probeG=$('probeGraph'),screenG=$('screenGraph');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TAU=Math.PI*2,SRC_X=-6,SCREEN_X=6,EXTRA=[[-9,0],[-3,0]];
+let sources=[],probe={x:0,y:0},view={cx:0,cy:0,s:40},t=0,paused=false,slowMo=false,mode='waves',showDist=true,selected='probe',moved=false;
+let hoverWorld={x:0,y:0};
+const lam=()=>+$('lam').value,fr=()=>+$('f').value,dd=()=>+$('d').value,ph=()=>+$('ph').value*Math.PI/180;
+const clamp=(s,a,u)=>Math.min(u,Math.max(a,s));
+const amp=r=>1/Math.sqrt(1+r/6);
+const phi=i=>i===1?ph():0;
+
+function layout(n,d){
+  const s=[];
+  if(n===1)s.push({x:SRC_X,y:0});
+  else{s.push({x:SRC_X,y:d/2},{x:SRC_X,y:-d/2});for(let i=2;i<n;i++)s.push({x:EXTRA[i-2][0],y:EXTRA[i-2][1]});}
+  return s;
+}
+function fitView(){const W=stage.clientWidth,H=stage.clientHeight;view.cx=0;view.cy=0;view.s=clamp(Math.min(W/17,H/15.5),16,70);}
+function wave(x,y,tt){let u=0;for(let i=0;i<sources.length;i++){const r=Math.hypot(x-sources[i].x,y-sources[i].y);u+=amp(r)*Math.sin(TAU*r/lam()-TAU*fr()*tt+phi(i));}return u;}
+function phasor(x,y){let re=0,im=0,S=0;for(let i=0;i<sources.length;i++){const r=Math.hypot(x-sources[i].x,y-sources[i].y),a=amp(r),th=TAU*r/lam()+phi(i);re+=a*Math.cos(th);im+=a*Math.sin(th);S+=a;}return {A:Math.hypot(re,im),S};}
+
+function lut(stops){const o=new Uint8ClampedArray(256*3);for(let i=0;i<256;i++){const p=i/255;let a=stops[0],b=stops[stops.length-1];
+  for(let j=0;j<stops.length-1;j++)if(p>=stops[j][0]&&p<=stops[j+1][0]){a=stops[j];b=stops[j+1];break;}
+  const q=b[0]===a[0]?0:(p-a[0])/(b[0]-a[0]);for(let c=0;c<3;c++)o[i*3+c]=a[1+c]+(b[1+c]-a[1+c])*q;}return o;}
+const DIV=lut([[0,32,168,224],[.25,14,58,92],[.5,6,11,20],[.75,142,74,18],[1,251,176,52]]);
+const SEQ=lut([[0,6,11,20],[.42,18,76,118],[.78,240,142,38],[1,255,232,175]]);
+const off=document.createElement('canvas'),octx=off.getContext('2d');let img=null;
+function renderField(W,H){
+  const cell=3,w=Math.ceil(W/cell),h=Math.ceil(H/cell);
+  if(off.width!==w||off.height!==h){off.width=w;off.height=h;img=octx.createImageData(w,h);}
+  const d=img.data,n=sources.length,sx=sources.map(s=>s.x),sy=sources.map(s=>s.y),sp=sources.map((s,i)=>phi(i));
+  const k=TAU/lam(),wt=TAU*fr()*t,inten=mode==='int';
+  for(let j=0;j<h;j++){
+    const wy=view.cy-((j+.5)*cell-H/2)/view.s;
+    for(let i=0;i<w;i++){
+      const wx=view.cx+((i+.5)*cell-W/2)/view.s;
+      let idx;
+      if(!inten){let u=0;for(let q=0;q<n;q++){const r=Math.hypot(wx-sx[q],wy-sy[q]);u+=Math.sin(k*r-wt+sp[q])/Math.sqrt(1+r/6);}
+        idx=Math.round((clamp(u/n*1.35,-1,1)*.5+.5)*255);d[(j*w+i)*4]=DIV[idx*3];d[(j*w+i)*4+1]=DIV[idx*3+1];d[(j*w+i)*4+2]=DIV[idx*3+2];}
+      else{let re=0,im=0,S=0;for(let q=0;q<n;q++){const r=Math.hypot(wx-sx[q],wy-sy[q]),a=1/Math.sqrt(1+r/6),th=k*r+sp[q];re+=a*Math.cos(th);im+=a*Math.sin(th);S+=a;}
+        const v=Math.pow(Math.hypot(re,im)/S,1.6);idx=Math.round(clamp(v,0,1)*255);d[(j*w+i)*4]=SEQ[idx*3];d[(j*w+i)*4+1]=SEQ[idx*3+1];d[(j*w+i)*4+2]=SEQ[idx*3+2];}
+      d[(j*w+i)*4+3]=255;
+    }
+  }
+  octx.putImageData(img,0,0);
+}
+function prepare(c){const dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
+  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return {g,w,h};}
+const toScr=(x,y,W,H)=>({x:W/2+(x-view.cx)*view.s,y:H/2-(y-view.cy)*view.s});
+const toWorld=(px,py)=>({x:view.cx+(px-stage.clientWidth/2)/view.s,y:view.cy-(py-stage.clientHeight/2)/view.s});
+
+function drawStage(){
+  const {g,w,h}=prepare(stage);
+  renderField(w,h);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(off,0,0,w,h);
+  // Subtle coordinate grid overlay
+  g.strokeStyle='rgba(148,163,184,.08)';g.lineWidth=1;
+  const stepM=2,x0=Math.floor((view.cx-w/(2*view.s))/stepM)*stepM,x1=Math.ceil((view.cx+w/(2*view.s))/stepM)*stepM;
+  const y0=Math.floor((view.cy-h/(2*view.s))/stepM)*stepM,y1=Math.ceil((view.cy+h/(2*view.s))/stepM)*stepM;
+  g.beginPath();
+  for(let gx=x0;gx<=x1;gx+=stepM){const sx=toScr(gx,0,w,h).x;g.moveTo(sx,0);g.lineTo(sx,h);}
+  for(let gy=y0;gy<=y1;gy+=stepM){const sy=toScr(0,gy,w,h).y;g.moveTo(0,sy);g.lineTo(w,sy);}
+  g.stroke();
+
+  g.font='500 11.5px "IBM Plex Mono",Consolas,monospace';
+  const sc=toScr(SCREEN_X,0,w,h);
+  g.strokeStyle='rgba(248,250,252,.62)';g.setLineDash([7,6]);g.lineWidth=1.5;g.beginPath();g.moveTo(sc.x,0);g.lineTo(sc.x,h);g.stroke();g.setLineDash([]);
+  g.fillStyle='#f8fafc';g.textAlign='right';g.fillText('DETECTOR x=+6m',sc.x-8,54);g.textAlign='left';
+
+  const P=toScr(probe.x,probe.y,w,h);
+  if(showDist&&sources.length>0){
+    g.lineWidth=1.4;
+    sources.slice(0,2).forEach((s,i)=>{const q=toScr(s.x,s.y,w,h);g.strokeStyle=i?'rgba(251,113,133,.88)':'rgba(56,189,248,.92)';g.beginPath();g.moveTo(q.x,q.y);g.lineTo(P.x,P.y);g.stroke();
+      const r=Math.hypot(probe.x-s.x,probe.y-s.y);const txt='r'+(i+1)+'='+r.toFixed(2)+'m',tx=(q.x+P.x)/2+6,ty=(q.y+P.y)/2-6,tw=g.measureText(txt).width;
+      g.fillStyle='rgba(6,9,17,.86)';g.fillRect(tx-4,ty-12,tw+8,17);g.fillStyle=i?'#fda4af':'#7dd3fc';g.fillText(txt,tx,ty);});
+  }
+  sources.forEach((s,i)=>{const q=toScr(s.x,s.y,w,h);const pulse=calm?0:Math.sin(TAU*fr()*t)*2.2;
+    g.strokeStyle='rgba(248,250,252,.55)';g.lineWidth=1.5;g.beginPath();g.arc(q.x,q.y,15+pulse,0,7);g.stroke();
+    g.fillStyle=i===1?'#fb7185':'#38bdf8';g.beginPath();g.arc(q.x,q.y,8.5,0,7);g.fill();
+    if(selected===i){g.strokeStyle='#f59e0b';g.lineWidth=2;g.beginPath();g.arc(q.x,q.y,20,0,7);g.stroke();}
+    g.fillStyle='#f8fafc';g.fillText('S'+(i+1),q.x+12,q.y-13);});
+
+  g.strokeStyle='#060911';g.lineWidth=4;g.beginPath();g.arc(P.x,P.y,9,0,7);g.stroke();
+  g.strokeStyle='#f59e0b';g.lineWidth=2.2;g.beginPath();g.arc(P.x,P.y,9,0,7);g.moveTo(P.x-15,P.y);g.lineTo(P.x+15,P.y);g.moveTo(P.x,P.y-15);g.lineTo(P.x,P.y+15);g.stroke();
+  if(selected==='probe'){g.beginPath();g.arc(P.x,P.y,20,0,7);g.stroke();}
+  g.fillStyle='#f59e0b';g.fillText('P',P.x+12,P.y-12);
+
+  const nice=[.5,1,2,5,10];let len=nice[0];for(const n of nice)if(n*view.s<=150)len=n;
+  g.strokeStyle='#f8fafc';g.lineWidth=2;g.beginPath();g.moveTo(14,h-18);g.lineTo(14+len*view.s,h-18);g.moveTo(14,h-23);g.lineTo(14,h-13);g.moveTo(14+len*view.s,h-23);g.lineTo(14+len*view.s,h-13);g.stroke();
+  g.fillStyle='#f8fafc';g.fillText(len+' m',14,h-28);
+  g.textAlign='right';g.fillStyle='rgba(248,250,252,.78)';g.fillText(mode==='int'?'MODE: INTENSITY':'MODE: WAVEFRONT',w-14,h-14);g.textAlign='left';
+}
+function drawProbeGraph(){
+  const {g,w,h}=prepare(probeG),span=10,n=sources.length;
+  let S=0;for(let i=0;i<n;i++)S+=amp(Math.hypot(probe.x-sources[i].x,probe.y-sources[i].y));S=Math.max(S,0.3)*1.1;
+  g.strokeStyle='rgba(148,163,184,.22)';g.lineWidth=1;
