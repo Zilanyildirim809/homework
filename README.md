@@ -1,26 +1,28 @@
-# Spring Lab
+# Wave Interference Lab
 
-An interactive lesson on the mass-spring oscillator. It teaches three ideas: Hooke's law, the period of oscillation, and damping with energy loss. Each lesson has an explanation, a derivation, a worked example, "Try it" buttons that set up the simulation, and a three-question quiz with an explanation for every answer.
+An interactive lesson on the interference of water waves. Two wave sources make circular ripples. You drag the sources and a probe point around and see where the waves add up and where they cancel. Three lessons explain why: waves and superposition, interference and path difference, and the two-source pattern of Young's double-slit experiment. Each lesson has a derivation, a worked example, "Try it" buttons, a task that the page checks itself and a three-question quiz with an explanation for every answer.
 
-**Live site:**https://zilanyildirim809.github.io/homework/
+**Live site:** https://zilanyildirim809.github.io/wave-interference/
 
 ## What you can do
 
-- Drag the glowing mass and release it, or press **Pull and release**. With the keyboard, click the stage, use the up and down arrow keys to move the mass and let go of the key to release it.
-- Change the mass (m), spring constant (k) and damping (b) with sliders.
-- Watch the position-time graph, the phase portrait, the energy bars and the period (from the formula and measured by the page).
-- Use **Pause**, **Slow motion**, **Arrows** (force and velocity), **Wave trail**, **Zoom** and optional **Sound** (off by default).
-- Zoom with Ctrl + scroll, the Zoom buttons, or a pinch on a touch screen. The page scrolls normally.
+- Drag the sources S1 and S2 and the probe P with the mouse or a finger. Drag the empty water to move the view.
+- Zoom with Ctrl + scroll, the Zoom buttons, or a two-finger pinch. The page scrolls normally.
+- Change the wavelength, the frequency, the distance between the sources and the phase of S2 with sliders.
+- Switch between the **Waves** view (moving crests and troughs) and the **Intensity** view (fixed bright fringes and dark nodal lines).
+- Add up to four sources, pause, slow down time, show or hide the distances r₁ and r₂.
+- Watch the probe graph (each source and their sum) and the intensity along a screen on the right, with green ticks at the exact bright fringes.
+- Keyboard: click the stage, then use the arrow keys to move the selected object and N to select the next one.
 
 ## The lessons
 
-| Lesson | Topic | Examples to try in the simulation |
+| Lesson | Topic | Task checked by the page |
 |---|---|---|
-| 1 | Hooke's law, F = −k·x | 1 kg, k = 20 N/m, pulled 0.3 m |
-| 2 | Period, T = 2π·√(m/k) | 1 kg and 4 kg on the same spring |
-| 3 | Damping and energy loss | b = 1, b = 3 (no oscillation), no damping |
+| 1 | Waves, v = f·λ, superposition | Make the wave speed 0.5 m/s |
+| 2 | Interference, Δ = mλ and Δ = (m + ½)λ | Put the probe where the waves cancel |
+| 3 | Two-source pattern, Δy = λL/d | Make the fringe spacing about 2.0 m |
 
-Every lesson ends with a quiz of three questions. A wrong answer shows why it is wrong and why the right answer is right, and a button sets up the simulation so the student can check it. The tabs can be opened in any order.
+A lesson opens when the three questions of the previous lesson are answered. A wrong answer shows why it is wrong and why the right answer is right, and a button sets up the simulation so the student can check it.
 
 ## Files
 
@@ -32,7 +34,7 @@ Every lesson ends with a quiz of three questions. A wrong answer shows why it is
 
 ## Run it locally
 
-Open `index.html` in a browser. No build step and no server are needed. The page loads three fonts from Google Fonts; without internet it falls back to system fonts and still works.
+Open `index.html` in a browser. No build step and no server are needed. The page loads two fonts from Google Fonts; without internet it falls back to system fonts and still works.
 
 ## Publish with GitHub Pages
 
@@ -40,4 +42,4 @@ Settings → Pages → Deploy from a branch → `main` and `/ (root)` → Save.
 
 ## Model in one paragraph
 
-The mass moves in one dimension with a(t) = (−k·x − b·v) / m. Each frame is split into steps of 1 ms: first the velocity is updated, then the position (semi-implicit Euler). x is measured from the equilibrium position and is positive downward, so gravity does not appear in the equation. See `NOTES.md` for the assumptions and the measured accuracy.
+Each source sends a circular wave u = a(r)·sin(2πr/λ − 2πft + φ) with a(r) = 1/√(1 + r/6). The picture is the exact sum of these waves at every point (superposition), calculated for each pixel, so there is no grid and no numerical drift. See `NOTES.md` for the assumptions and the measured checks.
