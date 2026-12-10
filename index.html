@@ -12,8 +12,8 @@
   --bg-elev:#0c1220;
   --panel:#101829;
   --panel-2:#152036;
-  --border:rgba(148,163,184,.14);
-  --border-hi:rgba(56,189,248,.38);
+  --border:rgba(148,163,184,.16);
+  --border-hi:rgba(56,189,248,.42);
   --text:#f8fafc;
   --muted:#94a3b8;
   --dim:#64748b;
@@ -21,7 +21,6 @@
   --amber:#f59e0b;
   --coral:#fb7185;
   --emerald:#10b981;
-  --violet:#a78bfa;
   --font-sans:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
   --font-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 }
@@ -39,11 +38,10 @@ body{
   background-size:36px 36px, 36px 36px, 100% 100%;
 }
 
-/* Sticky Top Navigation */
 .navbar{
   position:sticky;top:0;z-index:30;
-  backdrop-filter:blur(14px);
-  background:rgba(6,9,17,.82);
+  backdrop-filter:blur(12px);
+  background:rgba(6,9,17,.85);
   border-bottom:1px solid var(--border);
 }
 .nav-inner{
@@ -54,9 +52,9 @@ body{
 .brand-mark{
   width:34px;height:34px;border-radius:10px;
   display:grid;place-items:center;
-  background:linear-gradient(135deg, rgba(56,189,248,.22), rgba(245,158,11,.22));
+  background:rgba(56,189,248,.16);
   border:1px solid rgba(56,189,248,.4);
-  font:600 14px var(--font-mono);color:var(--cyan);
+  font:600 13px var(--font-mono);color:var(--cyan);
 }
 .brand-title{font:700 16px/1.1 var(--font-sans);letter-spacing:-.02em}
 .brand-sub{font:400 11.5px/1.2 var(--font-mono);color:var(--muted)}
@@ -75,8 +73,7 @@ body{
   background:var(--panel-2);font:600 11px var(--font-mono);color:var(--cyan);
 }
 .pill-tab[aria-selected="true"]{
-  background:rgba(56,189,248,.14);border-color:var(--cyan);color:var(--text);
-  box-shadow:0 0 20px rgba(56,189,248,.12);
+  background:rgba(56,189,248,.15);border-color:var(--cyan);color:var(--text);
 }
 .pill-tab[aria-selected="true"] .num{background:var(--cyan);color:#041019}
 .pill-tab.done .num{background:var(--emerald);color:#041b11}
@@ -84,17 +81,13 @@ body{
 .pill-tab.done .num span{display:none}
 .pill-tab[aria-disabled="true"]{opacity:.42;cursor:not-allowed}
 
-/* Main Container */
 .shell{max-width:1280px;margin:0 auto;padding:20px 20px 48px}
 .hero-strip{
   display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;
   margin-bottom:14px;
 }
 .hero-strip h1{margin:0;font:700 clamp(1.5rem,3vw,2.15rem)/1.15 var(--font-sans);letter-spacing:-.025em}
-.hero-strip h1 span{
-  background:linear-gradient(90deg, var(--cyan), var(--amber));
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
+.hero-strip h1 span{color:var(--cyan)}
 .hero-hint{margin:4px 0 0;color:var(--muted);font-size:13.5px}
 .hero-hint kbd{
   padding:1px 6px;border-radius:5px;border:1px solid var(--border);
@@ -102,55 +95,49 @@ body{
 }
 #lockmsg{min-height:1.25em;margin:0 0 10px;font:500 13px var(--font-sans);color:var(--coral)}
 
-/* Workbench Grid */
 .workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:18px;align-items:stretch}
 .card{
-  background:linear-gradient(180deg, rgba(21,32,54,.72), rgba(16,24,41,.92));
+  background:var(--panel);
   border:1px solid var(--border);
   border-radius:16px;padding:16px;
-  box-shadow:0 12px 32px rgba(2,6,14,.45);
 }
 
-/* Stage Wrapper & HUD */
 .stage-frame{
   position:relative;border-radius:16px;overflow:hidden;
   border:1px solid var(--border);background:#05080f;
-  box-shadow:0 16px 40px rgba(0,0,0,.55);
   min-height:630px;display:flex;
 }
 #stage{width:100%;height:100%;min-height:630px;display:block;touch-action:none;cursor:grab}
 #stage.drag{cursor:grabbing}
 .hud-top{
   position:absolute;top:12px;left:12px;right:12px;
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;
   pointer-events:none;
 }
 .hud-chip{
   padding:5px 10px;border-radius:8px;
-  background:rgba(6,9,17,.78);backdrop-filter:blur(8px);
+  background:rgba(6,9,17,.82);
   border:1px solid var(--border);
   font:500 11.5px var(--font-mono);color:var(--muted);
 }
 .hud-chip strong{color:var(--cyan);font-weight:600}
 .hud-chip .live-dot{
   display:inline-block;width:7px;height:7px;border-radius:50%;
-  background:var(--emerald);margin-right:6px;box-shadow:0 0 8px var(--emerald);
+  background:var(--emerald);margin-right:6px;
 }
 
-/* Inspector Sidebar */
 .inspector{display:grid;gap:16px;align-content:start}
 .card-title{
   display:flex;justify-content:space-between;align-items:center;
   margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--border);
 }
-.card-title h2{margin:0;font:700 14.5px/1.2 var(--font-sans);letter-spacing:.01em;text-transform:uppercase;color:var(--text)}
+.card-title h2{margin:0;font:700 14px/1.2 var(--font-sans);letter-spacing:.01em;text-transform:uppercase;color:var(--text)}
 .badge-pill{
   font:600 10.5px/1 var(--font-mono);letter-spacing:.06em;
   padding:4px 8px;border-radius:6px;
   background:rgba(56,189,248,.12);color:var(--cyan);border:1px solid rgba(56,189,248,.25);
 }
 
-/* Quick Presets */
 .quick-presets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:14px}
 .qp-btn{
   padding:7px 9px;border-radius:8px;border:1px solid var(--border);
@@ -161,7 +148,6 @@ body{
 .qp-btn:hover{border-color:var(--cyan);color:var(--text);background:var(--panel-2)}
 .qp-btn span{display:block;font:400 10.5px var(--font-mono);color:var(--dim);margin-top:2px}
 
-/* Sliders */
 .slider-group{display:grid;gap:11px}
 .slider-row label{
   display:flex;justify-content:space-between;align-items:center;
@@ -171,17 +157,8 @@ body{
   padding:2px 7px;border-radius:5px;background:var(--bg-elev);border:1px solid var(--border);
   font:600 12.5px var(--font-mono);color:var(--amber);
 }
-input[type="range"]{
-  -webkit-appearance:none;appearance:none;width:100%;height:6px;
-  border-radius:999px;background:var(--panel-2);outline:none;cursor:pointer;
-}
-input[type="range"]::-webkit-slider-thumb{
-  -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
-  background:var(--cyan);border:2px solid var(--bg);box-shadow:0 0 10px rgba(56,189,248,.5);
-  cursor:pointer;
-}
+input[type="range"]{width:100%;accent-color:var(--cyan);cursor:pointer}
 
-/* Control Grid */
 .ctrl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px}
 .ctrl-btn{
   padding:8px 8px;border-radius:8px;border:1px solid var(--border);
@@ -191,7 +168,6 @@ input[type="range"]::-webkit-slider-thumb{
 .ctrl-btn:hover{border-color:var(--border-hi);background:#1c2b47}
 .ctrl-btn[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#140c02;font-weight:700}
 
-/* Telemetry Readout */
 .regime-banner{
   display:flex;justify-content:space-between;align-items:center;
   padding:9px 12px;border-radius:10px;margin-bottom:10px;
@@ -210,12 +186,10 @@ input[type="range"]::-webkit-slider-thumb{
 .metrics dd{margin:0;text-align:right;font:500 13px var(--font-mono);color:var(--text)}
 .metrics .sep{grid-column:1/-1;height:1px;background:var(--border);margin:3px 0}
 
-/* Oscilloscope Row */
 .scopes-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin-top:18px}
 .scope-canvas{width:100%;height:195px;display:block;border-radius:10px;background:#070b14;border:1px solid var(--border)}
 .scope-legend{margin:9px 0 0;font-size:12.5px;color:var(--muted)}
 
-/* Lesson & Quiz Split */
 .module-wrap{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(320px,1fr);gap:18px;margin-top:20px}
 .module-wrap[hidden]{display:none}
 .article .kicker{font:600 11.5px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
@@ -228,7 +202,7 @@ input[type="range"]::-webkit-slider-thumb{
   background:var(--bg-elev);border-left:3px solid var(--cyan);
   font:500 1.15rem/1.5 var(--font-mono);color:var(--text);
 }
-.mono-hi{font:500 13px var(--mono);color:var(--amber)}
+.mono-hi{font:500 13px var(--font-mono);color:var(--amber)}
 .steps{margin:6px 0;padding-left:20px}.steps li{margin:5px 0}
 .example-box{
   margin:10px 0;padding:12px 14px;border-radius:10px;
@@ -257,7 +231,6 @@ input[type="range"]::-webkit-slider-thumb{
 .tag-list{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}
 .tag-list li{font-size:12px;color:var(--muted);background:var(--bg-elev);border:1px solid var(--border);border-radius:999px;padding:4px 10px}
 
-/* Quiz Panel */
 .quiz-panel{align-self:start;position:sticky;top:74px}
 .q-progress{font:500 12px var(--font-mono);color:var(--muted)}
 .q-track{display:flex;gap:6px;margin:8px 0 14px}
@@ -301,7 +274,6 @@ input[type="range"]::-webkit-slider-thumb{
 .res-list li{display:flex;gap:8px;font-size:13px}
 .res-list .ok{color:var(--emerald)}.res-list .no{color:var(--coral)}
 
-/* Footer Cards */
 .bottom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:18px;margin-top:20px}
 .bottom-grid ul{margin:6px 0 0;padding-left:18px}
 .bottom-grid li{margin:4px 0}
@@ -347,7 +319,7 @@ input[type="range"]::-webkit-slider-thumb{
     <div class="stage-frame">
       <canvas id="stage" tabindex="0" role="img" aria-label="Interactive ripple tank canvas with wave sources S1 and S2 and movable probe P"></canvas>
       <div class="hud-top">
-        <div class="hud-chip"><span class="live-dot"></span>ANALYTIC FIELD · 60 FPS</div>
+        <div class="hud-chip"><span class="live-dot"></span>ANALYTIC FIELD · LIVE</div>
         <div class="hud-chip" id="cursorHud">Cursor: <strong>x = 0.00 m, y = 0.00 m</strong> · u = 0.00</div>
       </div>
     </div>
@@ -447,7 +419,6 @@ input[type="range"]::-webkit-slider-thumb{
     </section>
   </div>
 
-  <!-- Module 1 -->
   <section class="module-wrap" id="lesson1" role="tabpanel" aria-labelledby="tab1">
     <article class="card article">
       <div class="kicker">Module 01 of 03</div>
@@ -476,7 +447,6 @@ input[type="range"]::-webkit-slider-thumb{
     </aside>
   </section>
 
-  <!-- Module 2 -->
   <section class="module-wrap" id="lesson2" role="tabpanel" aria-labelledby="tab2" hidden>
     <article class="card article">
       <div class="kicker">Module 02 of 03</div>
@@ -507,7 +477,6 @@ input[type="range"]::-webkit-slider-thumb{
     </aside>
   </section>
 
-  <!-- Module 3 -->
   <section class="module-wrap" id="lesson3" role="tabpanel" aria-labelledby="tab3" hidden>
     <article class="card article">
       <div class="kicker">Module 03 of 03</div>
@@ -576,45 +545,62 @@ function layout(n,d){
   else{s.push({x:SRC_X,y:d/2},{x:SRC_X,y:-d/2});for(let i=2;i<n;i++)s.push({x:EXTRA[i-2][0],y:EXTRA[i-2][1]});}
   return s;
 }
-function fitView(){const W=stage.clientWidth,H=stage.clientHeight;view.cx=0;view.cy=0;view.s=clamp(Math.min(W/17,H/15.5),16,70);}
+function fitView(){
+  const W=stage.clientWidth||800,H=stage.clientHeight||600;
+  view.cx=0;view.cy=0;view.s=clamp(Math.min(W/17,H/15.5),16,70);
+}
 function wave(x,y,tt){let u=0;for(let i=0;i<sources.length;i++){const r=Math.hypot(x-sources[i].x,y-sources[i].y);u+=amp(r)*Math.sin(TAU*r/lam()-TAU*fr()*tt+phi(i));}return u;}
 function phasor(x,y){let re=0,im=0,S=0;for(let i=0;i<sources.length;i++){const r=Math.hypot(x-sources[i].x,y-sources[i].y),a=amp(r),th=TAU*r/lam()+phi(i);re+=a*Math.cos(th);im+=a*Math.sin(th);S+=a;}return {A:Math.hypot(re,im),S};}
 
-function lut(stops){const o=new Uint8ClampedArray(256*3);for(let i=0;i<256;i++){const p=i/255;let a=stops[0],b=stops[stops.length-1];
-  for(let j=0;j<stops.length-1;j++)if(p>=stops[j][0]&&p<=stops[j+1][0]){a=stops[j];b=stops[j+1];break;}
-  const q=b[0]===a[0]?0:(p-a[0])/(b[0]-a[0]);for(let c=0;c<3;c++)o[i*3+c]=a[1+c]+(b[1+c]-a[1+c])*q;}return o;}
+function lut(stops){
+  const o=new Uint8ClampedArray(256*3);
+  for(let i=0;i<256;i++){
+    const p=i/255;let a=stops[0],b=stops[stops.length-1];
+    for(let j=0;j<stops.length-1;j++)if(p>=stops[j][0]&&p<=stops[j+1][0]){a=stops[j];b=stops[j+1];break;}
+    const q=b[0]===a[0]?0:(p-a[0])/(b[0]-a[0]);
+    for(let c=0;c<3;c++)o[i*3+c]=Math.round(a[1+c]+(b[1+c]-a[1+c])*q);
+  }
+  return o;
+}
 const DIV=lut([[0,32,168,224],[.25,14,58,92],[.5,6,11,20],[.75,142,74,18],[1,251,176,52]]);
 const SEQ=lut([[0,6,11,20],[.42,18,76,118],[.78,240,142,38],[1,255,232,175]]);
 const off=document.createElement('canvas'),octx=off.getContext('2d');let img=null;
 function renderField(W,H){
-  const cell=3,w=Math.ceil(W/cell),h=Math.ceil(H/cell);
+  const cell=3,w=Math.max(1,Math.ceil(W/cell)),h=Math.max(1,Math.ceil(H/cell));
   if(off.width!==w||off.height!==h){off.width=w;off.height=h;img=octx.createImageData(w,h);}
-  const d=img.data,n=sources.length,sx=sources.map(s=>s.x),sy=sources.map(s=>s.y),sp=sources.map((s,i)=>phi(i));
+  const d=img.data,n=sources.length||1,sx=sources.map(s=>s.x),sy=sources.map(s=>s.y),sp=sources.map((s,i)=>phi(i));
   const k=TAU/lam(),wt=TAU*fr()*t,inten=mode==='int';
   for(let j=0;j<h;j++){
     const wy=view.cy-((j+.5)*cell-H/2)/view.s;
     for(let i=0;i<w;i++){
       const wx=view.cx+((i+.5)*cell-W/2)/view.s;
       let idx;
-      if(!inten){let u=0;for(let q=0;q<n;q++){const r=Math.hypot(wx-sx[q],wy-sy[q]);u+=Math.sin(k*r-wt+sp[q])/Math.sqrt(1+r/6);}
-        idx=Math.round((clamp(u/n*1.35,-1,1)*.5+.5)*255);d[(j*w+i)*4]=DIV[idx*3];d[(j*w+i)*4+1]=DIV[idx*3+1];d[(j*w+i)*4+2]=DIV[idx*3+2];}
-      else{let re=0,im=0,S=0;for(let q=0;q<n;q++){const r=Math.hypot(wx-sx[q],wy-sy[q]),a=1/Math.sqrt(1+r/6),th=k*r+sp[q];re+=a*Math.cos(th);im+=a*Math.sin(th);S+=a;}
-        const v=Math.pow(Math.hypot(re,im)/S,1.6);idx=Math.round(clamp(v,0,1)*255);d[(j*w+i)*4]=SEQ[idx*3];d[(j*w+i)*4+1]=SEQ[idx*3+1];d[(j*w+i)*4+2]=SEQ[idx*3+2];}
+      if(!inten){
+        let u=0;for(let q=0;q<sources.length;q++){const r=Math.hypot(wx-sx[q],wy-sy[q]);u+=Math.sin(k*r-wt+sp[q])/Math.sqrt(1+r/6);}
+        idx=Math.round((clamp(u/n*1.35,-1,1)*.5+.5)*255);
+        d[(j*w+i)*4]=DIV[idx*3];d[(j*w+i)*4+1]=DIV[idx*3+1];d[(j*w+i)*4+2]=DIV[idx*3+2];
+      }else{
+        let re=0,im=0,S=0;for(let q=0;q<sources.length;q++){const r=Math.hypot(wx-sx[q],wy-sy[q]),a=1/Math.sqrt(1+r/6),th=k*r+sp[q];re+=a*Math.cos(th);im+=a*Math.sin(th);S+=a;}
+        const v=S?Math.pow(Math.hypot(re,im)/S,1.6):0;
+        idx=Math.round(clamp(v,0,1)*255);
+        d[(j*w+i)*4]=SEQ[idx*3];d[(j*w+i)*4+1]=SEQ[idx*3+1];d[(j*w+i)*4+2]=SEQ[idx*3+2];
+      }
       d[(j*w+i)*4+3]=255;
     }
   }
   octx.putImageData(img,0,0);
 }
-function prepare(c){const dpr=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
+function prepare(c){
+  const dpr=devicePixelRatio||1,w=Math.max(1,c.clientWidth),h=Math.max(1,c.clientHeight);
   if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);}
-  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return {g,w,h};}
+  const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,w,h);return {g,w,h};
+}
 const toScr=(x,y,W,H)=>({x:W/2+(x-view.cx)*view.s,y:H/2-(y-view.cy)*view.s});
-const toWorld=(px,py)=>({x:view.cx+(px-stage.clientWidth/2)/view.s,y:view.cy-(py-stage.clientHeight/2)/view.s});
+const toWorld=(px,py)=>({x:view.cx+(px-(stage.clientWidth||1)/2)/view.s,y:view.cy-(py-(stage.clientHeight||1)/2)/view.s});
 
 function drawStage(){
   const {g,w,h}=prepare(stage);
   renderField(w,h);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(off,0,0,w,h);
-  // Subtle coordinate grid overlay
   g.strokeStyle='rgba(148,163,184,.08)';g.lineWidth=1;
   const stepM=2,x0=Math.floor((view.cx-w/(2*view.s))/stepM)*stepM,x1=Math.ceil((view.cx+w/(2*view.s))/stepM)*stepM;
   const y0=Math.floor((view.cy-h/(2*view.s))/stepM)*stepM,y1=Math.ceil((view.cy+h/(2*view.s))/stepM)*stepM;
@@ -636,14 +622,14 @@ function drawStage(){
       g.fillStyle='rgba(6,9,17,.86)';g.fillRect(tx-4,ty-12,tw+8,17);g.fillStyle=i?'#fda4af':'#7dd3fc';g.fillText(txt,tx,ty);});
   }
   sources.forEach((s,i)=>{const q=toScr(s.x,s.y,w,h);const pulse=calm?0:Math.sin(TAU*fr()*t)*2.2;
-    g.strokeStyle='rgba(248,250,252,.55)';g.lineWidth=1.5;g.beginPath();g.arc(q.x,q.y,15+pulse,0,7);g.stroke();
-    g.fillStyle=i===1?'#fb7185':'#38bdf8';g.beginPath();g.arc(q.x,q.y,8.5,0,7);g.fill();
-    if(selected===i){g.strokeStyle='#f59e0b';g.lineWidth=2;g.beginPath();g.arc(q.x,q.y,20,0,7);g.stroke();}
+    g.strokeStyle='rgba(248,250,252,.55)';g.lineWidth=1.5;g.beginPath();g.arc(q.x,q.y,15+pulse,0,TAU);g.stroke();
+    g.fillStyle=i===1?'#fb7185':'#38bdf8';g.beginPath();g.arc(q.x,q.y,8.5,0,TAU);g.fill();
+    if(selected===i){g.strokeStyle='#f59e0b';g.lineWidth=2;g.beginPath();g.arc(q.x,q.y,20,0,TAU);g.stroke();}
     g.fillStyle='#f8fafc';g.fillText('S'+(i+1),q.x+12,q.y-13);});
 
-  g.strokeStyle='#060911';g.lineWidth=4;g.beginPath();g.arc(P.x,P.y,9,0,7);g.stroke();
-  g.strokeStyle='#f59e0b';g.lineWidth=2.2;g.beginPath();g.arc(P.x,P.y,9,0,7);g.moveTo(P.x-15,P.y);g.lineTo(P.x+15,P.y);g.moveTo(P.x,P.y-15);g.lineTo(P.x,P.y+15);g.stroke();
-  if(selected==='probe'){g.beginPath();g.arc(P.x,P.y,20,0,7);g.stroke();}
+  g.strokeStyle='#060911';g.lineWidth=4;g.beginPath();g.arc(P.x,P.y,9,0,TAU);g.stroke();
+  g.strokeStyle='#f59e0b';g.lineWidth=2.2;g.beginPath();g.arc(P.x,P.y,9,0,TAU);g.moveTo(P.x-15,P.y);g.lineTo(P.x+15,P.y);g.moveTo(P.x,P.y-15);g.lineTo(P.x,P.y+15);g.stroke();
+  if(selected==='probe'){g.beginPath();g.arc(P.x,P.y,20,0,TAU);g.stroke();}
   g.fillStyle='#f59e0b';g.fillText('P',P.x+12,P.y-12);
 
   const nice=[.5,1,2,5,10];let len=nice[0];for(const n of nice)if(n*view.s<=150)len=n;
@@ -654,4 +640,242 @@ function drawStage(){
 function drawProbeGraph(){
   const {g,w,h}=prepare(probeG),span=10,n=sources.length;
   let S=0;for(let i=0;i<n;i++)S+=amp(Math.hypot(probe.x-sources[i].x,probe.y-sources[i].y));S=Math.max(S,0.3)*1.1;
-  g.strokeStyle='rgba(148,163,184,.22)';g.lineWidth=1;
+  g.strokeStyle='rgba(148,163,184,.22)';g.lineWidth=1;g.beginPath();g.moveTo(36,h/2);g.lineTo(w,h/2);g.moveTo(36,0);g.lineTo(36,h);g.stroke();
+  g.font='11px "IBM Plex Mono",Consolas,monospace';g.fillStyle='#94a3b8';g.fillText('+'+S.toFixed(1),2,12);g.fillText('0',24,h/2+4);g.fillText('−'+S.toFixed(1),2,h-4);g.fillText('−10s → 0s',w-74,h/2-6);
+  const N=260;
+  const line=(col,lw,fn)=>{g.strokeStyle=col;g.lineWidth=lw;g.beginPath();for(let i=0;i<=N;i++){const tt=t-span+span*i/N,px=36+(w-36)*i/N;const y=h/2-fn(tt)/S*(h/2);i?g.lineTo(px,y):g.moveTo(px,y);}g.stroke();};
+  const one=(i,tt)=>{const s=sources[i],r=Math.hypot(probe.x-s.x,probe.y-s.y);return amp(r)*Math.sin(TAU*r/lam()-TAU*fr()*tt+phi(i));};
+  if(n>=1)line('rgba(56,189,248,.85)',1.5,tt=>one(0,tt));
+  if(n>=2)line('rgba(251,113,133,.85)',1.5,tt=>one(1,tt));
+  line('#f59e0b',2.6,tt=>wave(probe.x,probe.y,tt));
+}
+const SCR_N=400,SCR_Y=8;
+function screenProfile(){const a=new Float64Array(SCR_N+1);let mx=0;for(let i=0;i<=SCR_N;i++){const y=-SCR_Y+2*SCR_Y*i/SCR_N,p=phasor(SCREEN_X,y);a[i]=p.A*p.A;if(a[i]>mx)mx=a[i];}return {a,mx};}
+function measureSpacing(prof){
+  const {a,mx}=prof;const pk=[];
+  for(let i=1;i<SCR_N;i++){const y=-SCR_Y+2*SCR_Y*i/SCR_N;if(Math.abs(y)<=6.5&&a[i]>a[i-1]&&a[i]>=a[i+1]&&a[i]>0.35*mx){
+    const l=a[i-1],c=a[i],r=a[i+1],den=l-2*c+r,off=den?0.5*(l-r)/den:0;pk.push(-SCR_Y+2*SCR_Y*(i+off)/SCR_N);}}
+  if(pk.length<2)return null;let s=0;for(let i=1;i<pk.length;i++)s+=pk[i]-pk[i-1];return s/(pk.length-1);
+}
+function aligned(){return sources.length===2&&Math.abs(sources[0].x-sources[1].x)<0.05&&Math.abs(sources[0].y+sources[1].y)<0.05;}
+function predicted(){if(!aligned())return null;const L=SCREEN_X-sources[0].x,d=Math.abs(sources[0].y-sources[1].y);return d<0.01?null:lam()*L/d;}
+function drawScreenGraph(prof){
+  const {g,w,h}=prepare(screenG),{a,mx}=prof;
+  g.strokeStyle='rgba(148,163,184,.22)';g.lineWidth=1;g.beginPath();g.moveTo(0,h-22);g.lineTo(w,h-22);g.moveTo(w/2,0);g.lineTo(w/2,h-22);g.stroke();
+  g.font='11px "IBM Plex Mono",Consolas,monospace';g.fillStyle='#94a3b8';g.fillText('−8 m',4,h-6);g.fillText('0',w/2-3,h-6);g.fillText('+8 m',w-38,h-6);g.fillText('I(y)',8,13);
+  g.strokeStyle='#f59e0b';g.lineWidth=2.4;g.beginPath();
+  for(let i=0;i<=SCR_N;i++){const px=w*i/SCR_N,py=(h-26)-a[i]/(mx||1)*(h-36);i?g.lineTo(px,py):g.moveTo(px,py);}g.stroke();
+  if(sources.length===2){g.strokeStyle='#10b981';g.lineWidth=1.8;
+    const hh=y=>{const r1=Math.hypot(SCREEN_X-sources[0].x,y-sources[0].y),r2=Math.hypot(SCREEN_X-sources[1].x,y-sources[1].y);return (TAU*(r2-r1)/lam()+ph())/TAU;};
+    let prev=hh(-SCR_Y);
+    for(let i=1;i<=SCR_N;i++){const y=-SCR_Y+2*SCR_Y*i/SCR_N,cur=hh(y);if(Math.floor(cur)!==Math.floor(prev)){const m=Math.max(Math.floor(cur),Math.floor(prev)),q=(m-prev)/(cur-prev),yy=-SCR_Y+2*SCR_Y*(i-1+q)/SCR_N,px=w*(yy+SCR_Y)/(2*SCR_Y);
+      g.beginPath();g.moveTo(px,h-22);g.lineTo(px,h-10);g.stroke();}prev=cur;}}
+}
+function probeInfo(){
+  if(sources.length<2)return null;
+  const r1=Math.hypot(probe.x-sources[0].x,probe.y-sources[0].y),r2=Math.hypot(probe.x-sources[1].x,probe.y-sources[1].y);
+  let delta=TAU*(r2-r1)/lam()+ph();delta=Math.atan2(Math.sin(delta),Math.cos(delta));
+  const p=phasor(probe.x,probe.y);
+  return {r1,r2,D:Math.abs(r1-r2),delta,cos:Math.cos(delta),amp:p.S?p.A/p.S:0};
+}
+function updateValues(pred,meas){
+  $('vv').textContent=(fr()*lam()).toFixed(2)+' m/s';$('tt').textContent=(1/fr()).toFixed(2)+' s';
+  const pi=probeInfo(),badge=$('vdBadge');
+  if(sources.length>=1)$('r1').textContent=Math.hypot(probe.x-sources[0].x,probe.y-sources[0].y).toFixed(2)+' m';
+  if(pi){
+    $('r2').textContent=pi.r2.toFixed(2)+' m';$('dl').textContent=pi.D.toFixed(2)+' m';$('dll').textContent=(pi.D/lam()).toFixed(2);
+    $('pd').textContent=Math.abs(pi.delta*180/Math.PI).toFixed(0)+'°';$('am').textContent=(pi.amp*100).toFixed(0)+'%';
+    if(pi.cos>0.9){badge.textContent='Constructive';badge.className='regime-tag con';}
+    else if(pi.cos<-0.9){badge.textContent='Destructive';badge.className='regime-tag des';}
+    else{badge.textContent='Partial';badge.className='regime-tag';}
+  }else{
+    ['r2','dl','dll','pd','am'].forEach(i=>$(i).textContent='—');
+    badge.textContent=sources.length?'Single Emitter':'—';badge.className='regime-tag';
+  }
+  $('sf').textContent=pred?pred.toFixed(2)+' m':'—';$('sm').textContent=meas?meas.toFixed(2)+' m':'—';
+  $('lamY').textContent=lam().toFixed(2)+' m';$('fY').textContent=fr().toFixed(2)+' Hz';
+  $('phY').textContent=Math.round(ph()*180/Math.PI)+'°';
+  const dist=sources.length>=2?Math.hypot(sources[0].x-sources[1].x,sources[0].y-sources[1].y):0;$('dY').textContent=dist.toFixed(1)+' m';
+
+  const hu=wave(hoverWorld.x,hoverWorld.y,t);
+  $('cursorHud').innerHTML=`Cursor: <strong>x=${hoverWorld.x.toFixed(2)}m, y=${hoverWorld.y.toFixed(2)}m</strong> · u=${hu>=0?'+':''}${hu.toFixed(2)}`;
+}
+function updateTasks(pred,pi){
+  const tests={1:Math.abs(fr()*lam()-0.5)<0.03,2:!!pi&&pi.cos<-0.95,3:!!pred&&pred>=1.8&&pred<=2.2};
+  for(const n of [1,2,3])if(tests[n])$('task'+n).classList.add('done');
+}
+
+const fingers=new Map();let pinch=0,drag=null,scrolling=null;
+const getPos=e=>{const r=stage.getBoundingClientRect();return {x:e.clientX-r.left-stage.clientLeft,y:e.clientY-r.top-stage.clientTop};};
+function hit(p){
+  const W=stage.clientWidth,H=stage.clientHeight,rad=20;
+  const P=toScr(probe.x,probe.y,W,H);if(Math.hypot(P.x-p.x,P.y-p.y)<rad)return 'probe';
+  for(let i=sources.length-1;i>=0;i--){const q=toScr(sources[i].x,sources[i].y,W,H);if(Math.hypot(q.x-p.x,q.y-p.y)<rad)return i;}
+  return null;
+}
+function setD(){if(sources.length>=2){const dist=Math.hypot(sources[0].x-sources[1].x,sources[0].y-sources[1].y);$('d').value=Math.min(8,Math.max(1,dist));}}
+function zoomAt(px,py,o){const before=toWorld(px,py);view.s=clamp(view.s*o,14,140);const after=toWorld(px,py);view.cx+=before.x-after.x;view.cy+=before.y-after.y;}
+function moveObj(obj,wp){const lim=30;wp={x:clamp(wp.x,-lim,lim),y:clamp(wp.y,-lim,lim)};
+  if(obj==='probe'){probe.x=wp.x;probe.y=wp.y;}else{sources[obj].x=wp.x;sources[obj].y=wp.y;if(obj<2)setD();}moved=true;}
+stage.addEventListener('pointerdown',e=>{
+  try{stage.setPointerCapture(e.pointerId);}catch(err){}const p=getPos(e);fingers.set(e.pointerId,p);
+  if(fingers.size===2){drag=null;scrolling=null;stage.classList.remove('drag');const [a,b]=[...fingers.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);return;}
+  const h=hit(p);
+  if(h!==null){drag={obj:h};selected=h;stage.classList.add('drag');return;}
+  if(e.pointerType==='touch'){scrolling=e.clientY;return;}
+  drag={pan:true,last:p};stage.classList.add('drag');
+});
+stage.addEventListener('pointermove',e=>{
+  const p=getPos(e);
+  hoverWorld=toWorld(p.x,p.y);
+  if(!fingers.has(e.pointerId))return;
+  fingers.set(e.pointerId,p);
+  if(fingers.size===2){const [a,b]=[...fingers.values()],dist=Math.hypot(a.x-b.x,a.y-b.y);if(pinch)zoomAt((a.x+b.x)/2,(a.y+b.y)/2,dist/pinch);pinch=dist;}
+  else if(scrolling!==null){window.scrollBy(0,scrolling-e.clientY);scrolling=e.clientY;}
+  else if(drag&&drag.pan){view.cx-=(p.x-drag.last.x)/view.s;view.cy+=(p.y-drag.last.y)/view.s;drag.last=p;view.cx=clamp(view.cx,-30,30);view.cy=clamp(view.cy,-30,30);}
+  else if(drag)moveObj(drag.obj,toWorld(p.x,p.y));
+});
+const lift=e=>{fingers.delete(e.pointerId);drag=null;pinch=0;scrolling=null;stage.classList.remove('drag');};
+stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);
+stage.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const p=getPos(e);zoomAt(p.x,p.y,Math.exp(-e.deltaY*0.0015));},{passive:false});
+stage.addEventListener('keydown',e=>{
+  const step=0.25,dir={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,step],ArrowDown:[0,-step]}[e.key];
+  if(dir){e.preventDefault();const cur=selected==='probe'?probe:sources[selected]||probe;moveObj(sources[selected]?selected:'probe',{x:cur.x+dir[0],y:cur.y+dir[1]});}
+  else if(e.key==='n'||e.key==='N'){selected=selected==='probe'?0:(selected+1>=sources.length?'probe':selected+1);}
+});
+
+function toggle(id,get,set){$(id).onclick=()=>{set(!get());if($(id).hasAttribute('aria-pressed'))$(id).setAttribute('aria-pressed',get());};}
+toggle('pause',()=>paused,v=>{paused=v;$('pause').textContent=v?'Resume':'Pause';});
+toggle('slow',()=>slowMo,v=>slowMo=v);
+toggle('dist',()=>showDist,v=>{showDist=v;$('dist').textContent=v?'Rays: On':'Rays: Off';});
+$('mode').onclick=()=>setMode(mode==='int'?'waves':'int');
+function setMode(m){mode=m;$('mode').setAttribute('aria-pressed',m==='int');$('mode').textContent='View: '+(m==='int'?'Intensity':'Waves');}
+$('addsrc').onclick=()=>{if(sources.length>=4)return;const p=EXTRA[sources.length-2]||EXTRA[0];if(sources.length===1)sources.push({x:SRC_X,y:-dd()});else sources.push({x:p[0],y:p[1]});if(sources.length===2)sources[0]={x:SRC_X,y:dd()/2},sources[1]={x:SRC_X,y:-dd()/2};};
+$('remsrc').onclick=()=>{if(sources.length>1){sources.pop();if(selected!=='probe'&&selected>=sources.length)selected='probe';}};
+$('zin').onclick=()=>zoomAt(stage.clientWidth/2,stage.clientHeight/2,1.25);
+$('zout').onclick=()=>zoomAt(stage.clientWidth/2,stage.clientHeight/2,0.8);
+$('reset').onclick=()=>setSim({lam:1,f:1,d:4,ph:0,px:0,py:0,n:2,mode:'waves',noscroll:1});
+$('d').addEventListener('input',()=>{if(sources.length>=2){const a=sources[0],b=sources[1];const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;let vx=a.x-b.x,vy=a.y-b.y;const L=Math.hypot(vx,vy)||1;if(L<1e-6){vx=0;vy=1;}else{vx/=L;vy/=L;}
+  sources[0]={x:mx+vx*dd()/2,y:my+vy*dd()/2};sources[1]={x:mx-vx*dd()/2,y:my-vy*dd()/2};}});
+function parseTry(s){const o={};s.split(';').forEach(p=>{const [k,v]=p.split('=');o[k]=isNaN(+v)?v:+v;});return o;}
+function setSim(o){
+  if('lam' in o)$('lam').value=o.lam;if('f' in o)$('f').value=o.f;if('ph' in o)$('ph').value=o.ph;
+  const n=o.n||2,d=('d' in o)?o.d:dd();$('d').value=d;
+  sources=layout(n,d);probe.x=('px' in o)?o.px:0;probe.y=('py' in o)?o.py:0;
+  setMode(o.mode==='int'?'int':'waves');paused=false;$('pause').setAttribute('aria-pressed','false');$('pause').textContent='Pause';
+  selected='probe';fitView();
+  if(!o.noscroll)stage.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});
+}
+document.querySelectorAll('.try-btn, .qp-btn').forEach(b=>b.onclick=()=>setSim(parseTry(b.dataset.try)));
+
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,Math.max(0,(now-last)/1000))*(slowMo?0.25:1);last=now;
+  if(!paused)t+=dt;
+  drawStage();
+  const prof=screenProfile(),pred=predicted(),meas=measureSpacing(prof);
+  drawProbeGraph();drawScreenGraph(prof);
+  const pi=probeInfo();updateValues(pred,meas);updateTasks(pred,pi);
+  requestAnimationFrame(loop);
+}
+
+const KEYS='ABCD';
+const QUIZ={
+1:[
+ {q:'A wave has frequency 0.5 Hz and wavelength 2 m. How fast does it travel?',
+  o:['0.25 m/s','1 m/s','4 m/s','2.5 m/s'],c:1,
+  e:['This computes f ÷ λ. Wave speed is the product f·λ.','Correct: v = f·λ = 0.5 × 2 = 1 m/s.','This computes λ ÷ f. Multiplying Hz and m gives m/s.','Frequency and wavelength have distinct dimensions and are multiplied, not added.'],
+  t:'lam=2;f=0.5'},
+ {q:'At constant wave speed, frequency is cut in half. What happens to the wavelength?',
+  o:['It halves','It stays constant','It doubles','It quadruples'],c:2,
+  e:['Halving λ at constant v would cut v by four. Lower frequency at fixed speed means longer wavelength.','λ = v/f varies inversely with f when v is fixed.','Correct: λ = v/f, so halving f doubles λ.','Doubling, not quadrupling, follows from λ ∝ 1/f.'],
+  t:'lam=2;f=0.5'},
+ {q:'Wave 1 gives +0.5 and Wave 2 gives +0.3 at point P. What is the combined displacement?',
+  o:['+0.15','+0.5','+0.2','+0.8'],c:3,
+  e:['Displacements add rather than multiply.','Both overlapping waves contribute to the net displacement.','This subtracts the two terms instead of summing them.','Correct: superposition sums displacements, +0.5 + 0.3 = +0.8.'],
+  t:'n=2'}
+],
+2:[
+ {q:'With λ = 1 m and in-phase sources, P is 3 m from S1 and 5 m from S2. What occurs at P?',
+  o:['Destructive cancellation','Zero motion everywhere','Constructive reinforcement','Depends only on amplitude'],c:2,
+  e:['Cancellation requires (m + ½)λ. Here Δ = 2 m = 2λ.','Both sources reach P and add constructively.','Correct: Δ = |3 − 5| = 2 m = 2λ (an integer multiple of λ).','Constructive vs. destructive depends on phase/path difference, not amplitude alone.'],
+  t:'lam=1;d=4;ph=0;px=-3;py=2;n=2'},
+ {q:'With λ = 1 m and in-phase sources, path difference at P is 2.5 m. What happens?',
+  o:['Constructive addition','Twice a single wave’s amplitude','Oscillation at twice f','Destructive cancellation'],c:3,
+  e:['Constructive alignment needs an integer wavelength offset, whereas 2.5λ is a half-integer.','Amplitude doubles for integer λ offsets, not 2.5λ.','Interference modulates amplitude, not oscillation frequency f.','Correct: Δ = 2.5λ = (2 + ½)λ puts crest against trough.'],
+  t:'lam=1;d=4;ph=0;px=-3;py=2.71;n=2'},
+ {q:'On the center line (Δ = 0), two in-phase sources now have S2 lagged by 180°. What changes at that point?',
+  o:['Remains constructive','Becomes destructive','Pattern vanishes','Doubles in strength'],c:1,
+  e:['Equal path lengths give constructive alignment only when source phases match.','Correct: Δ = 0, but a 180° source offset makes crests meet troughs on the bisector.','Fringes shift rather than disappearing.','A 180° offset flips the center from constructive to destructive.'],
+  t:'lam=1;d=4;ph=180;px=0;py=0;n=2'}
+],
+3:[
+ {q:'Given λ = 1 m, d = 4 m, and screen distance L = 12 m, what is the analytic fringe spacing Δy?',
+  o:['0.33 m','12 m','3 m','48 m'],c:2,
+  e:['This inverts λL/d.','L is the screen distance, not the fringe spacing.','Correct: Δy = λL/d = 1 × 12 / 4 = 3 m.','Spacing divides by d rather than multiplying by d.'],
+  t:'lam=1;d=4;ph=0;mode=int;n=2'},
+ {q:'Keeping λ and L fixed, you increase source separation d. How does fringe spacing change?',
+  o:['Unchanged','Wider spacing','Fringes vanish','Closer spacing'],c:3,
+  e:['Spacing depends inversely on d.','Wider spacing comes from larger λ or L, or smaller d.','Fringes pack closer together; they do not disappear.','Correct: Δy = λL/d shrinks as d increases.'],
+  t:'lam=1;d=8;ph=0;mode=int;n=2'},
+ {q:'Starting from in-phase sources, you set phase lag to 180°. What happens at the center (y = 0)?',
+  o:['Stays bright','Becomes twice as wide','Turns dark','Moves to the outer edge'],c:2,
+  e:['A bright center requires matched phases at Δ = 0.','Fringe spacing is unchanged; the pattern shifts by half a fringe.','Correct: at Δ = 0, a 180° source lag produces destructive cancellation at the center.','Bright and dark bands swap positions across the detector line.'],
+  t:'lam=1;d=4;ph=180;mode=int;n=2'}
+]};
+const done={1:false,2:false,3:false},score={1:0,2:0,3:0};
+let lessonNow=1,Q={i:0,answers:[]};
+const unlocked=n=>n===1||done[n-1];
+function refreshTabs(){document.querySelectorAll('.pill-tab').forEach(tb=>{const n=+tb.dataset.l;tb.setAttribute('aria-selected',n===lessonNow);tb.setAttribute('aria-disabled',!unlocked(n));tb.classList.toggle('done',done[n]);});}
+function showLesson(n,focus){
+  if(!unlocked(n)){$('lockmsg').textContent='Complete all three verification questions in Module 0'+(n-1)+' to unlock this module.';return;}
+  $('lockmsg').textContent='';lessonNow=n;refreshTabs();
+  document.querySelectorAll('.module-wrap').forEach(s=>s.hidden=s.id!=='lesson'+n);
+  Q={i:0,answers:[]};renderQuiz();if(focus)$('tab'+n).focus();
+}
+document.querySelectorAll('.pill-tab').forEach(tb=>{
+  tb.onclick=()=>showLesson(+tb.dataset.l);
+  tb.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showLesson((lessonNow+(e.key==='ArrowRight'?0:1))%3+1,true);}};
+});
+const box=()=>document.querySelector('#lesson'+lessonNow+' .quiz-panel');
+function renderQuiz(){
+  const list=QUIZ[lessonNow],el=box(),body=el.querySelector('.qbody'),prog=el.querySelector('.q-progress');
+  const dots='<div class="q-track">'+list.map((_,j)=>`<i class="${Q.answers[j]===undefined?(j===Q.i?'cur':''):(Q.answers[j]===list[j].c?'ok':'no')}"></i>`).join('')+'</div>';
+  if(Q.i>=list.length){
+    const right=Q.answers.filter((a,j)=>a===list[j].c).length;
+    score[lessonNow]=right;done[lessonNow]=true;refreshTabs();prog.textContent='Summary';
+    const total=done[1]&&done[2]&&done[3]?`<p class="note-sm">All three modules completed. Cumulative score: <strong>${score[1]+score[2]+score[3]} / 9</strong>.</p>`:'';
+    body.innerHTML=dots+`<p class="score-num">${right} / ${list.length}</p><p>${right===list.length?'Full score achieved.':'Review missed concepts using the simulator presets.'}${lessonNow<3?' Next module unlocked.':''}</p>`+
+      '<ul class="res-list">'+list.map((it,j)=>`<li><span class="${Q.answers[j]===it.c?'ok':'no'}">${Q.answers[j]===it.c?'✓':'✗'}</span><span>${it.q}</span></li>`).join('')+'</ul>'+total+
+      `<div class="btn-row"><button id="qAgain">Retry Quiz</button>${lessonNow<3?'<button class="primary" id="qNext">Next Module →</button>':''}</div>`;
+    body.querySelector('#qAgain').onclick=()=>{Q={i:0,answers:[]};renderQuiz();body.querySelector('.opt-btn').focus();};
+    const nx=body.querySelector('#qNext');if(nx)nx.onclick=()=>{showLesson(lessonNow+1);$('lesson'+lessonNow).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});$('tab'+lessonNow).focus({preventScroll:true});};
+    return;
+  }
+  const it=list[Q.i];prog.textContent=`Question ${Q.i+1} / ${list.length}`;
+  body.innerHTML=dots+`<p class="q-question" id="qq${lessonNow}">${it.q}</p><div class="opt-list" role="group" aria-labelledby="qq${lessonNow}">`+
+    it.o.map((o,j)=>`<button class="opt-btn" data-j="${j}"><span class="k">${KEYS[j]}</span><span>${o}</span></button>`).join('')+
+    '</div><div class="fb-box" aria-live="polite" tabindex="-1"></div>';
+  body.querySelectorAll('.opt-btn').forEach(b=>b.onclick=()=>answer(+b.dataset.j));
+}
+function answer(j){
+  const it=QUIZ[lessonNow][Q.i],body=box().querySelector('.qbody'),ok=j===it.c;
+  Q.answers[Q.i]=j;
+  body.querySelectorAll('.opt-btn').forEach(b=>{const k=+b.dataset.j;b.disabled=true;if(k===it.c)b.classList.add('ok');else if(k===j)b.classList.add('no');});
+  body.querySelectorAll('.q-track i')[Q.i].className=ok?'ok':'no';
+  const fb=body.querySelector('.fb-box'),last=Q.i===QUIZ[lessonNow].length-1;
+  fb.innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'Verified Correct':'Incorrect'}</p><p>${it.e[j]}</p>`+
+    (ok?'':`<div class="fix"><strong>Correct: ${KEYS[it.c]} — ${it.o[it.c]}</strong><br>${it.e[it.c]}</div>`)+
+    `<div class="btn-row"><button id="qTry">Simulate Case</button><button class="primary" id="qGo">${last?'View Summary':'Next Question'}</button></div>`;
+  fb.querySelector('#qTry').onclick=()=>setSim(parseTry(it.t));
+  fb.querySelector('#qGo').onclick=()=>{Q.i++;renderQuiz();const f=box().querySelector('.opt-btn,#qAgain');if(f)f.focus();};
+  fb.focus({preventScroll:true});
+}
+
+setSim({n:2,noscroll:1});
+renderQuiz();refreshTabs();
+requestAnimationFrame(loop);
+addEventListener('resize',()=>{if(!moved)fitView();});
+</script>
+</body>
+</html>
